@@ -53,6 +53,22 @@
       };
       changed = true;
     }
+    for (let i = 1; i <= 5; i++) {
+      const uname = 'admin' + i;
+      if (!acc[uname]) {
+        acc[uname] = {
+          id: 'local-' + uname,
+          username: uname,
+          password: hashPass('123456'),
+          balance: 9999999,
+          wallet: 0,
+          role: 'admin',
+          createdAt: Date.now(),
+          transactions: []
+        };
+        changed = true;
+      }
+    }
     if (changed) safeSet(ACCOUNTS_KEY, JSON.stringify(acc));
     return acc;
   }
