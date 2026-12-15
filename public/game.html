@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuckyWin Tài Xỉu 3D — Chơi Tài Xỉu trực tuyến (demo)</title>
+  <meta name="description" content="Game LuckyWin Tài Xỉu 3D: đặt cược Tài, Xỉu, Bão và cược tổng với vòng cược 20 giây, lịch sử phiên và bảng cầu trực tiếp.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body class="page-game">
+
+<header class="game-header">
+  <div class="gh-left">
+    <a class="btn btn-ghost btn-sm gh-back" href="/" aria-label="Về trang chủ">← <span>Trang chủ</span></a>
+    <a class="brand brand-sm" href="/" aria-label="LuckyWin">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="gameBrandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#gameBrandGrad)"/>
+        <circle cx="16" cy="16" r="3.4" fill="#fff"/>
+        <circle cx="32" cy="16" r="3.4" fill="#fde68a"/>
+        <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+        <circle cx="16" cy="32" r="3.4" fill="#fde68a"/>
+        <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+      </svg>
+      <span class="brand-text">Lucky<em>Win</em></span>
+    </a>
+    <div class="room-title">
+      <strong>Tài Xỉu 3D</strong>
+      <small>15 giây đặt cược · 5 giây lắc · trả thưởng tự động</small>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/md5" title="Chơi Tài Xỉu MD5 minh bạch">🎯 Tài Xỉu MD5</a>
+  </div>
+
+  <div class="gh-right">
+    <button class="btn btn-ghost btn-sm sound-btn" id="soundToggle" type="button" title="Bật/tắt âm thanh">🔊</button>
+
+    <div class="auth-guest gh-guest" data-auth="guest">
+      <span class="gh-hint">Đăng nhập để đặt cược</span>
+      <button class="btn btn-primary btn-sm" type="button" data-open-auth="login">Đăng nhập</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-open-auth="register">Đăng ký</button>
+    </div>
+
+    <div class="auth-user gh-user" data-auth="user" hidden>
+      <div class="wallet-pill" title="Số dư khả dụng">
+        <span class="wallet-coin">🪙</span><span data-balance>0</span><span class="unit">đ</span>
+      </div>
+      <div class="user-box">
+        <button class="user-menu-toggle" type="button" aria-haspopup="true">
+          <span class="avatar" data-avatar>U</span>
+          <span class="user-meta">
+            <strong data-username>user</strong>
+            <small>Đang online</small>
+          </span>
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown">
+          <a href="/">🏠 Trang chủ</a>
+          <a href="/account">👤 Trung tâm tài khoản</a>
+          <a href="/admin" data-admin-only hidden>🛠️ Trang quản trị <span class="dropdown-badge">ADMIN</span></a>
+          <div class="divider"></div>
+          <button type="button" class="danger" data-logout>⎋ Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="game-layout container">
+
+  <!-- Left: history -->
+  <aside class="panel history-panel">
+    <div class="panel-head">
+      <h3>📜 Lịch sử phiên</h3>
+      <span class="live-dot">LIVE</span>
+    </div>
+    <div class="history-scroll">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Phiên</th>
+            <th>Kết quả</th>
+            <th>Tổng</th>
+            <th>Cửa</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="4" class="table-empty">Đang tải...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </aside>
+
+  <!-- Center: game board -->
+  <section class="board-column">
+    <div class="game-board">
+      <div class="board-head">
+        <div class="round-box">
+          <span class="round-label">PHIÊN CƯỢC</span>
+          <div class="round-number">#<span id="roundNo">—</span></div>
+        </div>
+        <div class="phase-box">
+          <span class="phase-pill phase-betting" id="phasePill">Đang kết nối...</span>
+          <div class="countdown-ring" id="countdownRing" title="Thời gian còn lại">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="ring-bg" cx="24" cy="24" r="20"></circle>
+              <circle class="ring-fg" id="ringFg" cx="24" cy="24" r="20"></circle>
+            </svg>
+            <span id="countdown">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dice-stage" id="diceStage">
+        <div class="stage-glow"></div>
+        <div class="result-banner" id="resultBanner" hidden></div>
+        <div class="dice-row" id="diceRow">
+          <div class="die" id="die0" aria-label="Xúc xắc 1"></div>
+          <div class="die" id="die1" aria-label="Xúc xắc 2"></div>
+          <div class="die" id="die2" aria-label="Xúc xắc 3"></div>
+        </div>
+        <div class="stage-caption" id="stageCaption">Kết nối tới bàn cược...</div>
+      </div>
+
+      <div class="bet-area">
+        <div class="bet-row-label">
+          <span>Chọn mức cược rồi bấm vào cửa muốn đặt</span>
+          <span class="bet-balance-hint" id="betBalanceHint"></span>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Mức cược nhanh"></div>
+
+        <div class="amount-row">
+          <div class="amount-input" id="amountInputWrap">
+            <input id="betAmount" type="number" inputmode="numeric" min="1000" step="1000" value="10000" aria-label="Mức cược">
+            <span>đ</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="doubleBet" type="button" title="Nhân đôi mức cược">×2</button>
+          <button class="btn btn-ghost btn-sm" id="maxBet" type="button" title="Đặt mức cược tối đa theo số dư">Tối đa</button>
+        </div>
+
+        <div class="main-bets">
+          <button class="bet-btn bet-xiu" type="button" data-bet="xiu">
+            <span class="bet-glyph">↓</span>
+            <span class="bet-text"><strong>XỈU</strong><small>Tổng 3–10 · x2</small></span>
+            <span class="bet-placed" data-placed="xiu" hidden></span>
+          </button>
+          <button class="bet-btn bet-bao" type="button" data-bet="bao">
+            <span class="bet-glyph">✦</span>
+            <span class="bet-text"><strong>BÃO</strong><small>Bộ ba · x30</small></span>
+            <span class="bet-placed" data-placed="bao" hidden></span>
+          </button>
+          <button class="bet-btn bet-tai" type="button" data-bet="tai">
+            <span class="bet-glyph">↑</span>
+            <span class="bet-text"><strong>TÀI</strong><small>Tổng 11–18 · x2</small></span>
+            <span class="bet-placed" data-placed="tai" hidden></span>
+          </button>
+        </div>
+
+        <button class="btn btn-link sum-toggle" id="toggleSum" type="button" aria-expanded="false">＋ Cược tổng chính xác (x7 – x190)</button>
+        <div class="sum-grid" id="sumGrid" hidden></div>
+
+        <div class="my-bets-bar">
+          <div class="my-bets-list" id="myBetsList">
+            <span class="muted">Đăng nhập để bắt đầu đặt cược</span>
+          </div>
+          <button class="btn btn-danger-ghost btn-sm" id="cancelBets" type="button" hidden>Hủy cược</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: stats & rules -->
+  <aside class="side-column">
+    <div class="panel stats-panel">
+      <div class="panel-head">
+        <h3>📊 Cầu gần đây</h3>
+        <span class="stats-sample" id="statsSample"></span>
+      </div>
+      <div class="beads" id="beads"><span class="muted">Đang tải dữ liệu...</span></div>
+      <div class="streak-card" id="streakCard"></div>
+      <div class="freq-bars" id="freqBars"></div>
+    </div>
+
+    <div class="panel rules-panel" id="rules">
+      <div class="panel-head"><h3>📖 Luật chơi</h3></div>
+      <ul class="rules-list">
+        <li><b>Tài:</b> tổng 3 xúc xắc từ 11–18, trả thưởng <b>x2</b>.</li>
+        <li><b>Xỉu:</b> tổng từ 3–10, trả thưởng <b>x2</b>.</li>
+        <li><b>Bão:</b> 3 xúc xắc giống nhau, trả thưởng <b>x30</b>. Khi ra Bão, cửa Tài và Xỉu thua.</li>
+        <li><b>Cược tổng:</b> đoán chính xác tổng điểm, trả thưởng từ <b>x7</b> đến <b>x190</b>.</li>
+        <li>Mỗi phiên có <b>15 giây</b> đặt cược và <b>5 giây</b> lắc. Cược đã đặt có thể hủy trước khi khóa.</li>
+        <li>Tiền cược và tiền thưởng chỉ là <b>tiền ảo</b> phục vụ mục đích demo.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="/js/game.js"></script>
+</body>
+</html>

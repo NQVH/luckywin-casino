@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuckyWin — Trang chủ | Tài Xỉu 3D, Xổ số, Casino, Thể thao</title>
+  <meta name="description" content="LuckyWin — sảnh game giải trí demo: Tài Xỉu 3D, xổ số, casino trực tuyến, thể thao. Chơi một mình với tài khoản admin 9.999.999đ.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="page-home">
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container header-top-inner">
+      <a class="brand" href="/" aria-label="LuckyWin - Trang chủ">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"/>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="3.4" fill="#fff"/>
+          <circle cx="32" cy="16" r="3.4" fill="#fde68a"/>
+          <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+          <circle cx="16" cy="32" r="3.4" fill="#fde68a"/>
+          <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+        </svg>
+        <span>
+          <span class="brand-text">Lucky<em>Win</em></span>
+          <span class="brand-sub">Sảnh game demo</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="auth-guest" data-auth="guest">
+          <button class="btn btn-ghost" type="button" data-open-auth="login">Đăng nhập</button>
+          <button class="btn btn-primary" type="button" data-open-auth="register">Đăng ký</button>
+        </div>
+        <div class="auth-user" data-auth="user" hidden>
+          <div class="wallet-pill" title="Số dư ví">
+            <span class="wallet-coin">🪙</span>
+            <span data-balance>0</span><span class="unit">đ</span>
+          </div>
+          <button class="btn btn-gold" type="button" data-open-deposit>Nạp tiền</button>
+          <div class="user-box">
+            <button class="user-menu-toggle" type="button" aria-haspopup="true">
+              <span class="avatar" data-avatar>U</span>
+              <span class="user-meta">
+                <strong data-username>user</strong>
+                <small>Tài khoản</small>
+              </span>
+              <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="user-dropdown">
+              <a href="/account">👤 Trung tâm tài khoản</a>
+              <a href="/game">🎲 Chơi LuckyWin</a>
+              <a href="/md5">🎯 Tài Xỉu MD5</a>
+              <button type="button" data-open-deposit>🪙 Nạp tiền</button>
+              <a href="/admin" data-admin-only hidden>🛠️ Trang quản trị <span class="dropdown-badge">ADMIN</span></a>
+              <div class="divider"></div>
+              <button type="button" class="danger" data-logout>⎋ Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav" aria-label="Điều hướng chính">
+    <div class="container nav-inner">
+      <a class="nav-link active" href="/"><span class="nav-ico">🏠</span>Trang chủ</a>
+      <a class="nav-link" href="/game" data-menu="luckywin" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaLuckywin"><span class="nav-ico">🎲</span>LuckyWin<span class="nav-new">HOT</span></a>
+      <a class="nav-link" href="#draws" data-menu="draws" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaDraws"><span class="nav-ico">🎯</span>Xổ số</a>
+      <a class="nav-link" href="#casino" data-menu="casino" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaCasino"><span class="nav-ico">♠️</span>Casino</a>
+      <a class="nav-link" href="#featured" data-menu="slots" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaSlots"><span class="nav-ico">🎰</span>Nổ hũ<span class="nav-hot">HOT</span></a>
+      <a class="nav-link" href="#fish" data-menu="fish" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaFish"><span class="nav-ico">🐟</span>Bắn cá</a>
+      <a class="nav-link" href="#sports" data-menu="sports" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaSports"><span class="nav-ico">⚽</span>Thể thao</a>
+      <a class="nav-link" href="#featured" data-menu="cards" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaCards"><span class="nav-ico">🃏</span>Game bài</a>
+      <a class="nav-link" href="#featured" data-menu="cockfight" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaCockfight"><span class="nav-ico">🐓</span>Đá gà</a>
+      <a class="nav-link" href="#promo" data-menu="promo" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaPromo"><span class="nav-ico">🎁</span>Ưu đãi</a>
+      <a class="nav-link" href="#support" data-menu="support" aria-haspopup="true" aria-expanded="false" aria-controls="navMegaSupport"><span class="nav-ico">🎧</span>Hỗ trợ</a>
+    </div>
+
+    <!-- ===== Mega dropdown: LuckyWin ===== -->
+    <div class="nav-mega mega-luckywin" id="navMegaLuckywin" data-panel="luckywin" role="region" aria-label="Danh mục game LuckyWin" style="--panel-w: 1240px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">🎲 LuckyWin</span>
+          <h3 class="mega-title">Sảnh game <em>LuckyWin</em></h3>
+        </div>
+        <a class="mega-more" href="/game">Chơi Tài Xỉu 3D <span>→</span></a>
+      </div>
+      <div class="lucky-mega-grid">
+        <a class="lucky-mega-item" href="/md5">
+          <span class="lucky-mega-icon"><img src="/assets/games/tai-xiu-md5.png" alt="" width="266" height="259" loading="lazy"><i class="tag-tiny hot">HOT</i></span>
+          <span class="lucky-mega-name">TÀI XỈU MD5</span>
+        </a>
+        <a class="lucky-mega-item" href="/game">
+          <span class="lucky-mega-icon"><img src="/assets/games/tai-xiu.png" alt="" width="266" height="259" loading="lazy"><i class="tag-tiny live">LIVE</i></span>
+          <span class="lucky-mega-name">TÀI XỈU</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/long-ho-2.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">LONG HỒ 2</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/xoc-dia-vip.png" alt="" width="266" height="259" loading="lazy"><i class="tag-tiny hot">HOT</i></span>
+          <span class="lucky-mega-name">XÓC ĐĨA VIP</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/sieu-cap-ace.png" alt="" width="266" height="259" loading="lazy"><i class="tag-tiny hot">HOT</i></span>
+          <span class="lucky-mega-name">Siêu cấp Ace</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/tet-nguyen-dan.png" alt="" width="266" height="259" loading="lazy"><i class="tag-tiny hot">HOT</i></span>
+          <span class="lucky-mega-name">TẾT NGUYÊN ĐÁN</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/ban-ca.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">BẮN CÁ</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/xoc-dia.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">XÓC ĐĨA</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/bau-cua.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">BẦU CUA</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/tai-xiu-3-phut.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">TÀI XỈU 3 Phút</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/sicbo.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">SICBO</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/duong-mat-chuoc.png" alt="" width="266" height="259" loading="lazy"><i class="tag-tiny new">NEW</i></span>
+          <span class="lucky-mega-name">ĐƯỜNG MẠT CHƯỢC</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/tay-du-ky.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">TÂY DU KÝ</span>
+        </a>
+        <a class="lucky-mega-item" href="#featured" data-soon>
+          <span class="lucky-mega-icon"><img src="/assets/games/matka.png" alt="" width="266" height="259" loading="lazy"></span>
+          <span class="lucky-mega-name">MATKA</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Xổ số ===== -->
+    <div class="nav-mega mega-draws" id="navMegaDraws" data-panel="draws" role="region" aria-label="Danh mục Xổ số" style="--panel-w: 1240px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">🎯 Xổ số &amp; Mini Games</span>
+          <h3 class="mega-title">Sảnh <em>Xổ Số</em> LuckyWin</h3>
+        </div>
+        <a class="mega-more" href="#draws">Xem tất cả <span>→</span></a>
+      </div>
+      <div class="mega-draw-cols">
+        <div class="draw-col">
+          <div class="draw-col-head"><span>Miền Bắc</span></div>
+          <a class="mega-link" href="#draws">Miền Bắc <i class="tag-tiny hot">HOT</i></a>
+          <a class="mega-link" href="#draws" data-soon>Miền Bắc VIP 2 phút</a>
+          <a class="mega-link" href="#draws">MB siêu tốc 5 phút <i class="tag-tiny new">NEW</i></a>
+          <a class="mega-link" href="#draws">Miền Bắc VIP 75 giây <i class="tag-tiny new">NEW</i></a>
+          <a class="mega-link" href="#draws" data-soon>MB siêu tốc 3 phút <i class="tag-tiny hot">HOT</i></a>
+          <a class="mega-link" href="#draws" data-soon>Miền Bắc VIP 45 giây <i class="tag-tiny hot">HOT</i></a>
+          <a class="draw-mini" href="#draws">
+            <img src="/assets/draws/mien-bac.png" alt="" width="34" height="34" loading="lazy">
+            <span><strong>Xổ số Miền Bắc</strong><small>Quay mỗi ngày · 18:15</small></span>
+            <i class="tag-tiny new">NEW</i>
+          </a>
+        </div>
+        <div class="draw-col">
+          <div class="draw-col-head"><span>Wingo</span></div>
+          <a class="mega-link" href="#draws" data-soon>Wingo 45 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Wingo 1 phút</a>
+          <a class="mega-link" href="#draws" data-soon>Wingo 3 phút</a>
+          <a class="mega-link" href="#draws" data-soon>Wingo 5 phút</a>
+          <a class="mega-link" href="#draws" data-soon>Wingo 30 giây</a>
+        </div>
+        <div class="draw-col">
+          <div class="draw-col-head"><span>Sicbo</span></div>
+          <a class="mega-link" href="#draws">Sicbo 20 giây <i class="tag-tiny new">NEW</i></a>
+          <a class="mega-link" href="#draws">Sicbo 30 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Sicbo 40 giây <i class="tag-tiny new">NEW</i></a>
+          <a class="mega-link" href="#draws" data-soon>Sicbo 50 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Sicbo 1 phút <i class="tag-tiny new">NEW</i></a>
+          <a class="mega-link" href="#draws" data-soon>Sicbo 1.5 phút <i class="tag-tiny new">NEW</i></a>
+        </div>
+        <div class="draw-col draw-col-wide">
+          <div class="draw-col-head"><span>Miền Nam</span><span class="mega-day">Thứ 3 ▾</span></div>
+          <div class="draw-subcols">
+            <div>
+              <a class="mega-link" href="#draws" data-soon>Bạc Liêu</a>
+              <a class="mega-link" href="#draws" data-soon>Bến Tre</a>
+              <a class="mega-link" href="#draws" data-soon>Miền Nam VIP 5 phút</a>
+              <a class="mega-link" href="#draws" data-soon>Miền Nam VIP 90 giây <i class="tag-tiny new">NEW</i></a>
+            </div>
+            <div>
+              <a class="mega-link" href="#draws" data-soon>Vũng Tàu</a>
+              <a class="mega-link" href="#draws">Miền Nam VIP 45 giây <i class="tag-tiny new">NEW</i></a>
+              <a class="mega-link" href="#draws" data-soon>Miền Nam VIP 1 phút <i class="tag-tiny new">NEW</i></a>
+              <a class="mega-link" href="#draws" data-soon>Miền Nam VIP 2 phút</a>
+            </div>
+          </div>
+        </div>
+        <div class="draw-col">
+          <div class="draw-col-head"><span>Keno</span></div>
+          <a class="mega-link" href="#draws" data-soon>Keno VIP 20 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Keno VIP 30 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Keno VIP 40 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Keno VIP 50 giây</a>
+          <a class="mega-link" href="#draws" data-soon>Keno VIP 1 phút</a>
+          <a class="mega-link" href="#draws" data-soon>Keno VIP 5 phút</a>
+        </div>
+        <div class="draw-col">
+          <div class="draw-col-head"><span>Miền Trung</span><span class="mega-day">Thứ 3 ▾</span></div>
+          <div class="draw-subcols">
+            <div><a class="mega-link" href="#draws" data-soon>Quảng Nam</a></div>
+            <div><a class="mega-link" href="#draws" data-soon>Đắk Lắk</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Casino ===== -->
+    <div class="nav-mega mega-casino" id="navMegaCasino" data-panel="casino" role="region" aria-label="Danh mục Casino" style="--panel-w: 1200px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">♠️ Live Casino</span>
+          <h3 class="mega-title">Casino <em>trực tuyến</em></h3>
+        </div>
+        <span class="mega-note"><i class="live-dot"></i>Dealer 24/7 · Hoàn trả tối đa 1.5%</span>
+      </div>
+      <div class="casino-mega-row">
+        <a class="cm-card cm-card-sexy" href="#casino" style="--acc: #f472b6">
+          <span class="cm-stage">
+            <span class="cm-disc">
+              <span class="cm-stars" aria-hidden="true">
+                <i style="--a: -80deg">★</i><i style="--a: -60deg">★</i><i style="--a: -40deg">★</i>
+                <i style="--a: -20deg">★</i><i style="--a: 0deg">★</i><i style="--a: 20deg">★</i>
+                <i style="--a: 40deg">★</i><i style="--a: 60deg">★</i><i style="--a: 80deg">★</i>
+              </span>
+            </span>
+            <img class="cm-model" src="/assets/casino/sexy-dealer.png" alt="" loading="lazy">
+            <img class="cm-props-sm" src="/assets/casino/sexy-props.png" alt="" loading="lazy">
+          </span>
+          <span class="cm-brand-box">
+            <img src="/assets/casino/sexy-logo.png" alt="Sexy Gaming" loading="lazy">
+            <strong>SEXY CASINO</strong>
+            <i class="tag-tiny hot cm-flag">HOT</i>
+          </span>
+        </a>
+        <a class="cm-card" href="#casino" style="--acc: #fb923c">
+          <span class="cm-stage">
+            <span class="cm-disc">
+              <span class="cm-stars" aria-hidden="true">
+                <i style="--a: -80deg">★</i><i style="--a: -60deg">★</i><i style="--a: -40deg">★</i>
+                <i style="--a: -20deg">★</i><i style="--a: 0deg">★</i><i style="--a: 20deg">★</i>
+                <i style="--a: 40deg">★</i><i style="--a: 60deg">★</i><i style="--a: 80deg">★</i>
+              </span>
+            </span>
+            <img class="cm-model" src="/assets/casino/db-dealer.png" alt="" loading="lazy">
+            <img class="cm-props-sm" src="/assets/casino/db-props.png" alt="" loading="lazy">
+          </span>
+          <span class="cm-brand-box">
+            <img src="/assets/casino/db-logo.png" alt="DB Gaming" loading="lazy">
+            <strong>DB CASINO</strong>
+          </span>
+        </a>
+        <a class="cm-card" href="#casino" style="--acc: #fbbf24">
+          <span class="cm-stage">
+            <span class="cm-disc">
+              <span class="cm-stars" aria-hidden="true">
+                <i style="--a: -80deg">★</i><i style="--a: -60deg">★</i><i style="--a: -40deg">★</i>
+                <i style="--a: -20deg">★</i><i style="--a: 0deg">★</i><i style="--a: 20deg">★</i>
+                <i style="--a: 40deg">★</i><i style="--a: 60deg">★</i><i style="--a: 80deg">★</i>
+              </span>
+            </span>
+            <img class="cm-model" src="/assets/casino/dg-dealer.png" alt="" loading="lazy">
+            <img class="cm-props-sm" src="/assets/casino/dg-props.png" alt="" loading="lazy">
+          </span>
+          <span class="cm-brand-box">
+            <img src="/assets/casino/dg-logo.png" alt="Dream Gaming" loading="lazy">
+            <strong>DG CASINO</strong>
+          </span>
+        </a>
+        <a class="cm-card" href="#casino" style="--acc: #38bdf8">
+          <span class="cm-stage">
+            <span class="cm-disc">
+              <span class="cm-stars" aria-hidden="true">
+                <i style="--a: -80deg">★</i><i style="--a: -60deg">★</i><i style="--a: -40deg">★</i>
+                <i style="--a: -20deg">★</i><i style="--a: 0deg">★</i><i style="--a: 20deg">★</i>
+                <i style="--a: 40deg">★</i><i style="--a: 60deg">★</i><i style="--a: 80deg">★</i>
+              </span>
+            </span>
+            <img class="cm-model" src="/assets/casino/wm-dealer.png" alt="" loading="lazy">
+            <img class="cm-props-sm" src="/assets/casino/wm-props.png" alt="" loading="lazy">
+          </span>
+          <span class="cm-brand-box">
+            <img src="/assets/casino/wm-logo.png" alt="WM Casino" loading="lazy">
+            <strong>WM CASINO</strong>
+          </span>
+        </a>
+        <a class="cm-promo" href="#casino">
+          <span class="cm-promo-eyebrow">HOÀN TRẢ MỖI NGÀY</span>
+          <strong class="cm-promo-num">1.5<span>%</span></strong>
+          <span class="cm-promo-sub">Không giới hạn · Rút ngay</span>
+          <span class="cm-promo-btn">Vào sảnh Casino <em>→</em></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Nổ hũ ===== -->
+    <div class="nav-mega mega-slots" id="navMegaSlots" data-panel="slots" role="region" aria-label="Danh mục Nổ hũ" style="--panel-w: 1040px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">🎰 Nổ hũ</span>
+          <h3 class="mega-title">Sảnh <em>Nổ Hũ</em> PG · JILI</h3>
+        </div>
+        <a class="mega-more" href="#featured">Xem tất cả <span>→</span></a>
+      </div>
+      <div class="slot-mega-grid">
+        <a class="slot-mega-card" href="#featured">
+          <span class="slot-mega-thumb"><img src="/assets/games/tet-nguyen-dan.png" alt="" loading="lazy"><i class="tag-tiny hot">HOT</i></span>
+          <strong>Tết Nguyên Đán</strong><small>JILI · Nổ hũ</small>
+        </a>
+        <a class="slot-mega-card" href="#featured">
+          <span class="slot-mega-thumb"><img src="/assets/games/sieu-cap-ace.png" alt="" loading="lazy"><i class="tag-tiny hot">HOT</i></span>
+          <strong>Siêu Cấp Ace</strong><small>PG · Nổ hũ</small>
+        </a>
+        <a class="slot-mega-card" href="#featured">
+          <span class="slot-mega-thumb"><img src="/assets/games/duong-mat-chuoc.png" alt="" loading="lazy"><i class="tag-tiny new">NEW</i></span>
+          <strong>Đường Mạt Chược</strong><small>PG · Mahjong</small>
+        </a>
+        <a class="slot-mega-card" href="#featured">
+          <span class="slot-mega-thumb"><img src="/assets/games/tay-du-ky.png" alt="" loading="lazy"></span>
+          <strong>Tây Du Ký</strong><small>JILI · Nổ hũ</small>
+        </a>
+        <a class="slot-mega-card" href="#featured">
+          <span class="slot-mega-thumb"><img src="/assets/games/long-ho-2.png" alt="" loading="lazy"></span>
+          <strong>Long Hổ 2</strong><small>Rồng Hổ · Live</small>
+        </a>
+        <a class="slot-mega-card" href="#featured">
+          <span class="slot-mega-thumb"><img src="/assets/games/bau-cua.png" alt="" loading="lazy"></span>
+          <strong>Bầu Cua</strong><small>Truyền thống · 3D</small>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Bắn cá ===== -->
+    <div class="nav-mega mega-fish" id="navMegaFish" data-panel="fish" role="region" aria-label="Danh mục Bắn cá" style="--panel-w: 1240px">
+      <div class="fish-mega">
+        <div class="fish-hero">
+          <span class="fish-bubble b1"></span>
+          <span class="fish-bubble b2"></span>
+          <span class="fish-bubble b3"></span>
+          <span class="fish-bubble b4"></span>
+          <img class="fish-hero-img" src="/assets/fish/hero.webp" alt="Trò chơi câu cá LuckyWin" loading="lazy">
+          <a class="fish-hero-btn" href="/banca">Chơi ngay <span>→</span></a>
+        </div>
+        <div class="fish-rooms">
+          <div class="mega-head">
+            <div class="mega-head-copy">
+              <span class="mega-eyebrow">🎣 Sảnh bắn cá</span>
+              <h3 class="mega-title">Chọn <em>phòng bắn cá</em></h3>
+            </div>
+            <span class="mega-note"><i class="live-dot"></i>8 sảnh đang hoạt động</span>
+          </div>
+          <div class="fish-room-grid">
+            <button class="fish-room" type="button" data-fish-provider="jili" aria-label="JILI Bắn cá"><span class="fish-room-art"><img src="/assets/fish/jili.webp" alt="" width="158" height="150" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="tp" aria-label="TP Bắn cá"><span class="fish-room-art"><img src="/assets/fish/tp.webp" alt="" width="159" height="157" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="cq9" aria-label="CQ9 Bắn cá"><span class="fish-room-art"><img src="/assets/fish/cq9.webp" alt="" width="180" height="158" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="bbin" aria-label="BBIN Bắn cá"><span class="fish-room-art"><img src="/assets/fish/bbin.webp" alt="" width="160" height="158" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="ka" aria-label="KA Bắn cá"><span class="fish-room-art"><img src="/assets/fish/ka.webp" alt="" width="159" height="157" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="funta" aria-label="FunTa Bắn cá"><span class="fish-room-art"><img src="/assets/fish/funta.webp" alt="" width="159" height="157" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="jdb" aria-label="JDB Bắn cá"><span class="fish-room-art"><img src="/assets/fish/jdb.webp" alt="" width="160" height="157" loading="lazy"></span></button>
+            <button class="fish-room" type="button" data-fish-provider="fc" aria-label="FC Bắn cá"><span class="fish-room-art"><img src="/assets/fish/fc.webp" alt="" width="159" height="156" loading="lazy"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Thể thao ===== -->
+    <div class="nav-mega mega-sports" id="navMegaSports" data-panel="sports" role="region" aria-label="Danh mục Thể thao" style="--panel-w: 1000px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">⚽ Thể thao</span>
+          <h3 class="mega-title">Cá cược <em>Thể thao</em></h3>
+        </div>
+        <span class="mega-note">Hoàn trả hằng ngày tới 2.5%</span>
+      </div>
+      <div class="sports-mega-grid">
+        <a class="sport-mega sport-m-a" href="#sports">
+          <span class="sport-m-copy">
+            <img src="/assets/sports/fb-logo.png" alt="FB SPORTS" loading="lazy">
+            <strong>FB SPORTS</strong>
+            <small>Bóng đá · Bóng rổ · Esports</small>
+            <em>Hoàn trả 2.5% →</em>
+          </span>
+          <img class="sport-m-player" src="/assets/sports/fb-player.png" alt="" loading="lazy">
+        </a>
+        <a class="sport-mega sport-m-b" href="#sports">
+          <span class="sport-m-copy">
+            <img src="/assets/sports/saba-logo.png" alt="SABA Sports" loading="lazy">
+            <strong>SABA Sports</strong>
+            <small>Bóng đá · Tennis · Cầu lông</small>
+            <em>Hoàn trả 1.4% →</em>
+          </span>
+          <img class="sport-m-player" src="/assets/sports/saba-player.png" alt="" loading="lazy">
+        </a>
+        <a class="sport-mega sport-m-c" href="#sports">
+          <span class="sport-m-copy">
+            <img src="/assets/sports/cmd-logo.png" alt="CMD THỂ THAO" loading="lazy">
+            <strong>CMD THỂ THAO</strong>
+            <small>Bóng đá · Bóng chuyền · Bóng rổ</small>
+            <em>Hoàn trả 1.4% →</em>
+          </span>
+          <img class="sport-m-player" src="/assets/sports/cmd-player.png" alt="" loading="lazy">
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Game bài ===== -->
+    <div class="nav-mega mega-cards" id="navMegaCards" data-panel="cards" role="region" aria-label="Danh mục Game bài" style="--panel-w: 780px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">🃏 Game bài</span>
+          <h3 class="mega-title">Sảnh <em>Game Bài</em></h3>
+        </div>
+        <span class="mega-note">Sắp ra mắt trong bản demo</span>
+      </div>
+      <div class="cards-mega-grid">
+        <button class="mega-card-btn" type="button" data-soon><span class="mega-card-ico" aria-hidden="true">🃏</span><span class="mega-card-txt"><strong>Tiến Lên</strong><small>Miền Nam · 4 người</small></span><i class="tag-tiny soon">SẮP MỞ</i></button>
+        <button class="mega-card-btn" type="button" data-soon><span class="mega-card-ico" aria-hidden="true">🎴</span><span class="mega-card-txt"><strong>Phỏm</strong><small>Miền Bắc · 4 người</small></span><i class="tag-tiny soon">SẮP MỞ</i></button>
+        <button class="mega-card-btn" type="button" data-soon><span class="mega-card-ico" aria-hidden="true">♠️</span><span class="mega-card-txt"><strong>Mậu Binh</strong><small>13 lá · 4 người</small></span><i class="tag-tiny soon">SẮP MỞ</i></button>
+        <button class="mega-card-btn" type="button" data-soon><span class="mega-card-ico" aria-hidden="true">♥️</span><span class="mega-card-txt"><strong>Liêng</strong><small>3 lá · 6 người</small></span><i class="tag-tiny soon">SẮP MỞ</i></button>
+        <button class="mega-card-btn" type="button" data-soon><span class="mega-card-ico" aria-hidden="true">♣️</span><span class="mega-card-txt"><strong>Xì Dách</strong><small>Blackjack · 6 người</small></span><i class="tag-tiny soon">SẮP MỞ</i></button>
+        <button class="mega-card-btn" type="button" data-soon><span class="mega-card-ico" aria-hidden="true">♦️</span><span class="mega-card-txt"><strong>Bài Cào</strong><small>3 lá · Siêu tốc</small></span><i class="tag-tiny soon">SẮP MỞ</i></button>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Đá gà ===== -->
+    <div class="nav-mega mega-cockfight" id="navMegaCockfight" data-panel="cockfight" role="region" aria-label="Danh mục Đá gà" style="--panel-w: 660px">
+      <div class="cock-mega">
+        <span class="cock-orb" aria-hidden="true">🐓</span>
+        <div class="cock-copy">
+          <span class="mega-eyebrow">Đá gà trực tuyến</span>
+          <strong>Đá gà Thomo · Campuchia</strong>
+          <p>Trực tiếp HD · Kèo hấp dẫn mỗi ngày</p>
+        </div>
+        <button class="cock-cta" type="button" data-soon>Xem sảnh <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Ưu đãi ===== -->
+    <div class="nav-mega mega-promo" id="navMegaPromo" data-panel="promo" role="region" aria-label="Danh mục Ưu đãi" style="--panel-w: 860px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">🎁 Ưu đãi thành viên</span>
+          <h3 class="mega-title">Khuyến mãi <em>mỗi ngày</em></h3>
+        </div>
+        <a class="mega-more" href="#promo">Tất cả ưu đãi <span>→</span></a>
+      </div>
+      <div class="promo-mega-grid">
+        <a class="promo-mega-card" href="#promo">
+          <span class="promo-mega-thumb">
+            <img src="/assets/banners/banner-05.webp" alt="Hoàn trả thể thao hằng ngày" loading="lazy">
+            <i class="tag-tiny hot">HOT</i>
+          </span>
+          <span class="promo-mega-body"><strong>Hoàn trả thể thao 2.5%</strong><small>Hằng ngày · Tự động cập nhật</small></span>
+        </a>
+        <a class="promo-mega-card" href="#promo">
+          <span class="promo-mega-thumb">
+            <img src="/assets/banners/banner-11.webp" alt="Thưởng nạp tích lũy hằng tuần" loading="lazy">
+            <i class="tag-tiny new">NEW</i>
+          </span>
+          <span class="promo-mega-body"><strong>Thưởng nạp tích lũy 1.0%</strong><small>Hằng tuần · Không giới hạn</small></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== Mega dropdown: Hỗ trợ ===== -->
+    <div class="nav-mega mega-support" id="navMegaSupport" data-panel="support" role="region" aria-label="Danh mục Hỗ trợ" style="--panel-w: 660px">
+      <div class="mega-head">
+        <div class="mega-head-copy">
+          <span class="mega-eyebrow">🎧 Hỗ trợ 24/7</span>
+          <h3 class="mega-title">Trung tâm <em>hỗ trợ</em></h3>
+        </div>
+        <span class="mega-note"><i class="live-dot"></i>CSKH luôn online</span>
+      </div>
+      <div class="support-mega-grid">
+        <button class="support-item" type="button" data-soon><span class="sup-ico" aria-hidden="true">💬</span><span class="support-txt"><strong>Chat CSKH</strong><small>Phản hồi trong 1 phút</small></span></button>
+        <button class="support-item" type="button" data-soon><span class="sup-ico" aria-hidden="true">📥</span><span class="support-txt"><strong>Nạp tiền</strong><small>Hướng dẫn nạp tiền demo</small></span></button>
+        <button class="support-item" type="button" data-soon><span class="sup-ico" aria-hidden="true">📤</span><span class="support-txt"><strong>Rút tiền</strong><small>Quy trình &amp; thời gian</small></span></button>
+        <button class="support-item" type="button" data-soon><span class="sup-ico" aria-hidden="true">❓</span><span class="support-txt"><strong>Câu hỏi thường gặp</strong><small>Giải đáp nhanh 24/7</small></span></button>
+        <a class="support-item" href="#app"><span class="sup-ico" aria-hidden="true">📱</span><span class="support-txt"><strong>Tải ứng dụng</strong><small>iOS &amp; Android</small></span></a>
+        <a class="support-item" href="/admin"><span class="sup-ico" aria-hidden="true">🛠️</span><span class="support-txt"><strong>Quản trị</strong><small>Dành cho admin</small></span></a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== Hero carousel ===== -->
+  <section class="hero" id="heroCarousel" aria-label="Chương trình nổi bật">
+    <div class="hero-viewport">
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-slide active">
+          <img class="hero-banner" src="/assets/banners/banner-01.webp" alt="Rương kho báu — mời bạn bè ngay nào" width="2560" height="688" fetchpriority="high">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-02.webp" alt="Slot bắn cá thăng cấp VIP — thưởng lớn 200M" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-03.webp" alt="PG JILI nổ hũ — cược mỗi ngày nhận 25 triệu" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-04.webp" alt="S666 tặng lì xì thân bí cuối tuần 8.8 tỷ" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-05.webp" alt="Hoàn trả thể thao hằng ngày lên tới 2.5%" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-06.webp" alt="Bắn cá thả ga — nhận quà cực đã" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-07.webp" alt="Hộp quà bí ẩn Lộc Thọ" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-08.webp" alt="Khuyến mãi nạp USDT TRC 20 — thưởng 6.6 USDT" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-09.webp" alt="Tải app ngay — lĩnh thưởng cực lớn 100K" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-10.webp" alt="Giải đặc biệt xổ số miền Bắc — lô 1K ăn 99.5K" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-11.webp" alt="Thưởng nạp tiền tích lũy hằng tuần tới 1.0%" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-12.webp" alt="Nhà cái uy tín hàng đầu — thưởng cược tới 150K" width="2560" height="688" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img class="hero-banner" src="/assets/banners/banner-13.webp" alt="Quà tặng cực sốc — tham gia lô cô thưởng 1/15" width="2560" height="688" loading="lazy">
+        </div>
+      </div>
+      <button class="hero-arrow prev" type="button" aria-label="Banner trước">‹</button>
+      <button class="hero-arrow next" type="button" aria-label="Banner sau">›</button>
+      <div class="hero-dots" role="tablist" aria-label="Chọn banner"></div>
+    </div>
+  </section>
+
+  <!-- ===== Featured games ===== -->
+  <section class="section section-vibrant" id="featured">
+    <div class="container">
+      <div class="section-head"><h2 class="section-title">Game nổi bật</h2></div>
+      <p class="section-sub">Chọn sảnh yêu thích của bạn — Tài Xỉu LuckyWin đang mở cược mỗi 20 giây</p>
+
+      <div class="filter-bar" id="gameFilter" role="tablist" aria-label="Lọc game nổi bật">
+        <button class="filter-btn active" type="button" data-filter="all">✨ Tất cả</button>
+        <button class="filter-btn" type="button" data-filter="taixiu">🎲 Tài Xỉu</button>
+        <button class="filter-btn" type="button" data-filter="casino">♠️ Casino</button>
+        <button class="filter-btn" type="button" data-filter="nohu">🎰 Nổ hũ</button>
+        <button class="filter-btn" type="button" data-filter="other">🐟 Bắn cá &amp; khác</button>
+      </div>
+
+      <div class="tile-grid" id="tileGrid">
+        <a class="game-tile game-tile-img tone-amber" href="/md5" data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-badge hot">HOT</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/tai-xiu-md5.png" alt="TÀI XỈU MD5" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">TÀI XỈU MD5</strong>
+            <small class="tile-subtext">MD5 minh bạch · x2</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </a>
+        <a class="game-tile game-tile-img tone-violet" href="/game" data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-badge live">LIVE</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/tai-xiu.png" alt="TÀI XỈU" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">TÀI XỈU</strong>
+            <small class="tile-subtext">Chơi ngay · LuckyWin</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </a>
+        <button class="game-tile game-tile-img tone-indigo" type="button" data-soon data-cat="casino">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/long-ho-2.png" alt="LONG HỔ 2" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">LONG HỔ 2</strong>
+            <small class="tile-subtext">Rồng · Hổ</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-emerald" type="button" data-soon data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-badge hot">HOT</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/xoc-dia-vip.png" alt="XÓC ĐĨA VIP" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">XÓC ĐĨA VIP</strong>
+            <small class="tile-subtext">Xóc đĩa cao cấp</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-orange" type="button" data-soon data-cat="casino">
+          <span class="tile-shine"></span>
+          <span class="tile-badge hot">HOT</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/sieu-cap-ace.png" alt="Siêu cấp Ace" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">Siêu cấp Ace</strong>
+            <small class="tile-subtext">Ace · Vòng quay</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-rose" type="button" data-soon data-cat="nohu">
+          <span class="tile-shine"></span>
+          <span class="tile-badge hot">HOT</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/tet-nguyen-dan.png" alt="TẾT NGUYÊN ĐÁN" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">TẾT NGUYÊN ĐÁN</strong>
+            <small class="tile-subtext">Slot · Lễ hội</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-cyan" type="button" data-soon data-cat="other">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/ban-ca.png" alt="BẮN CÁ" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">BẮN CÁ</strong>
+            <small class="tile-subtext">Bắn cá đại dương</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-slate" type="button" data-soon data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/xoc-dia.png" alt="XÓC ĐĨA" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">XÓC ĐĨA</strong>
+            <small class="tile-subtext">Xóc đĩa · Chẵn lẻ</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-amber" type="button" data-soon data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/bau-cua.png" alt="BẦU CUA" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">BẦU CUA</strong>
+            <small class="tile-subtext">Bầu · Cua · Cá</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-cyan" type="button" data-soon data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/tai-xiu-3-phut.png" alt="TÀI XỈU 3 Phút" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">TÀI XỈU 3 Phút</strong>
+            <small class="tile-subtext">Tài Xỉu · 3 phút</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-emerald" type="button" data-soon data-cat="taixiu">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/sicbo.png" alt="SICBO" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">SICBO</strong>
+            <small class="tile-subtext">Sicbo · Xúc xắc</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-violet" type="button" data-soon data-cat="nohu">
+          <span class="tile-shine"></span>
+          <span class="tile-badge new">MỚI</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/duong-mat-chuoc.png" alt="ĐƯỜNG MẠT CHƯỢC" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">ĐƯỜNG MẠT CHƯỢC</strong>
+            <small class="tile-subtext">Mạt chược · Slot</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-indigo" type="button" data-soon data-cat="nohu">
+          <span class="tile-shine"></span>
+          <span class="tile-badge hot">HOT</span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/tay-du-ky.png" alt="TÂY DU KÝ" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">TÂY DU KÝ</strong>
+            <small class="tile-subtext">Tây Du Ký</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+        <button class="game-tile game-tile-img tone-orange" type="button" data-soon data-cat="other">
+          <span class="tile-shine"></span>
+          <span class="tile-media">
+            <img class="tile-img" src="/assets/games/matka.png" alt="MATKA" width="266" height="259" loading="lazy">
+          </span>
+          <span class="tile-meta">
+            <strong class="tile-name">MATKA</strong>
+            <small class="tile-subtext">Xổ số · Matka</small>
+          </span>
+          <span class="tile-play">▶ Chơi ngay</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Draw countdowns ===== -->
+  <section class="section section-vibrant" id="draws">
+    <div class="container">
+      <div class="section-head"><h2 class="section-title">Sắp mở thưởng</h2></div>
+      <p class="section-sub">Đếm ngược từng phiên — chọn kèo Sicbo hoặc vé số may mắn của bạn</p>
+      <div class="draw-grid">
+
+        <article class="draw-card draw-amber" data-draw-interval="20">
+          <div class="draw-head">
+            <div class="draw-thumb">
+              <img src="/assets/draws/sicbo-20.png" alt="Sicbo 20 giây" width="300" height="300" loading="lazy">
+            </div>
+            <div class="draw-title">
+              <h3>Sicbo 20 giây</h3>
+              <small>Phiên mới mỗi 20 giây</small>
+            </div>
+            <div class="draw-count">
+              <span>Mở thưởng sau</span>
+              <strong class="draw-timer">--:--:--</strong>
+            </div>
+          </div>
+          <div class="draw-tags"><span>Kèo đôi</span><span>Tổng</span><span>Số Đơn</span></div>
+          <div class="draw-result">
+            <span class="draw-result-label">Kỳ trước</span>
+            <span class="result-chip chip-num">15</span>
+            <span class="result-chip chip-tai">Tài</span>
+            <span class="result-chip chip-le">Lẻ</span>
+            <span class="result-dice" aria-hidden="true">🎲 🎲 🎲</span>
+          </div>
+          <button class="btn draw-cta btn-block" type="button" data-soon><span>⚡ Đặt cược ngay</span><i>→</i></button>
+        </article>
+
+        <article class="draw-card draw-cyan" data-draw-interval="30">
+          <div class="draw-head">
+            <div class="draw-thumb">
+              <img src="/assets/draws/sicbo-30.png" alt="Sicbo 30 giây" width="300" height="300" loading="lazy">
+            </div>
+            <div class="draw-title">
+              <h3>Sicbo 30 giây</h3>
+              <small>Phiên mới mỗi 30 giây</small>
+            </div>
+            <div class="draw-count">
+              <span>Mở thưởng sau</span>
+              <strong class="draw-timer">--:--:--</strong>
+            </div>
+          </div>
+          <div class="draw-tags"><span>Kèo đôi</span><span>Tổng</span><span>Số Đơn</span></div>
+          <div class="draw-result">
+            <span class="draw-result-label">Kỳ trước</span>
+            <span class="result-chip chip-num">10</span>
+            <span class="result-chip chip-xiu">Xỉu</span>
+            <span class="result-chip chip-chan">Chẵn</span>
+            <span class="result-dice" aria-hidden="true">🎲 🎲 🎲</span>
+          </div>
+          <button class="btn draw-cta btn-block" type="button" data-soon><span>⚡ Đặt cược ngay</span><i>→</i></button>
+        </article>
+
+        <article class="draw-card draw-rose" data-draw-hour="18" data-draw-minute="15">
+          <div class="draw-head">
+            <div class="draw-thumb">
+              <img src="/assets/draws/mien-bac.png" alt="Miền Bắc" width="300" height="300" loading="lazy">
+            </div>
+            <div class="draw-title">
+              <h3>Miền Bắc</h3>
+              <small>Quay mỗi ngày · 18:15</small>
+            </div>
+            <div class="draw-count">
+              <span>Mở thưởng sau</span>
+              <strong class="draw-timer">--:--:--</strong>
+            </div>
+          </div>
+          <div class="draw-tags"><span>2D end</span><span>2D top</span><span>2D 1K</span></div>
+          <div class="draw-result">
+            <span class="draw-result-label">Kỳ trước</span>
+            <div class="draw-balls" aria-hidden="true"><b>0</b><b>8</b><b>2</b><b>4</b><b>1</b></div>
+          </div>
+          <button class="btn draw-cta btn-block" type="button" data-soon><span>⚡ Đặt cược ngay</span><i>→</i></button>
+        </article>
+
+        <article class="draw-card draw-emerald" data-draw-interval="45">
+          <div class="draw-head">
+            <div class="draw-thumb">
+              <img src="/assets/draws/mien-nam-vip.png" alt="Miền Nam VIP 45 giây" width="300" height="300" loading="lazy">
+            </div>
+            <div class="draw-title">
+              <h3>Miền Nam VIP 45 giây</h3>
+              <small>Phiên mới mỗi 45 giây</small>
+            </div>
+            <div class="draw-count">
+              <span>Mở thưởng sau</span>
+              <strong class="draw-timer">--:--:--</strong>
+            </div>
+          </div>
+          <div class="draw-tags"><span>2D end</span><span>2D 1K</span><span>3D end</span></div>
+          <div class="draw-result">
+            <span class="draw-result-label">Kỳ trước</span>
+            <div class="draw-balls" aria-hidden="true"><b>8</b><b>5</b><b>9</b><b>6</b><b>0</b><b>7</b></div>
+          </div>
+          <button class="btn draw-cta btn-block" type="button" data-soon><span>⚡ Đặt cược ngay</span><i>→</i></button>
+        </article>
+
+        <article class="draw-card draw-violet" data-draw-interval="300">
+          <div class="draw-head">
+            <div class="draw-thumb">
+              <img src="/assets/draws/mb-sieu-toc.png" alt="MB Siêu Tốc 5 Phút" width="300" height="300" loading="lazy">
+            </div>
+            <div class="draw-title">
+              <h3>MB Siêu Tốc 5 Phút</h3>
+              <small>Phiên mới mỗi 5 phút</small>
+            </div>
+            <div class="draw-count">
+              <span>Mở thưởng sau</span>
+              <strong class="draw-timer">--:--:--</strong>
+            </div>
+          </div>
+          <div class="draw-tags"><span>Siêu tốc</span><span>2D</span><span>3D</span></div>
+          <div class="draw-result">
+            <span class="draw-result-label">Kỳ trước</span>
+            <div class="draw-balls" aria-hidden="true"><b>7</b><b>0</b><b>6</b><b>3</b><b>9</b></div>
+          </div>
+          <button class="btn draw-cta btn-block" type="button" data-soon><span>⚡ Đặt cược ngay</span><i>→</i></button>
+        </article>
+
+        <article class="draw-card draw-indigo" data-draw-interval="75">
+          <div class="draw-head">
+            <div class="draw-thumb">
+              <img src="/assets/draws/mien-bac-vip.png" alt="Miền Bắc VIP 75 giây" width="300" height="300" loading="lazy">
+            </div>
+            <div class="draw-title">
+              <h3>Miền Bắc VIP 75 giây</h3>
+              <small>Phiên mới mỗi 75 giây</small>
+            </div>
+            <div class="draw-count">
+              <span>Mở thưởng sau</span>
+              <strong class="draw-timer">--:--:--</strong>
+            </div>
+          </div>
+          <div class="draw-tags"><span>2D end</span><span>2D top</span><span>3D end</span></div>
+          <div class="draw-result">
+            <span class="draw-result-label">Kỳ trước</span>
+            <div class="draw-balls" aria-hidden="true"><b>4</b><b>8</b><b>6</b><b>4</b><b>3</b></div>
+          </div>
+          <button class="btn draw-cta btn-block" type="button" data-soon><span>⚡ Đặt cược ngay</span><i>→</i></button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Live casino ===== -->
+  <section class="section section-vibrant" id="casino">
+    <div class="container">
+      <div class="section-head"><h2 class="section-title">Casino trực tuyến</h2></div>
+      <p class="section-sub">Sòng bài cao cấp với dealer chuyên nghiệp — phí hoàn tối đa 1.5%</p>
+      <div class="casino-grid">
+
+        <article class="casino-card casino-a">
+          <div class="casino-visual" aria-hidden="true">
+            <span class="casino-visual-glow"></span>
+            <img class="casino-dealer" src="/assets/casino/sexy-dealer.png" alt="" loading="lazy">
+            <img class="casino-props" src="/assets/casino/sexy-props.png" alt="" loading="lazy">
+          </div>
+          <div class="casino-body">
+            <span class="casino-live"><i></i>LIVE · DEALER 24/7</span>
+            <img class="casino-logo" src="/assets/casino/sexy-logo.png" alt="Sexy Gaming" loading="lazy">
+            <h3>SEXY <em>CASINO</em></h3>
+            <p>Phí hoàn tối đa 1.5%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="casino-card casino-b">
+          <div class="casino-visual" aria-hidden="true">
+            <span class="casino-visual-glow"></span>
+            <img class="casino-dealer" src="/assets/casino/db-dealer.png" alt="" loading="lazy">
+            <img class="casino-props" src="/assets/casino/db-props.png" alt="" loading="lazy">
+          </div>
+          <div class="casino-body">
+            <span class="casino-live"><i></i>LIVE · DEALER 24/7</span>
+            <img class="casino-logo" src="/assets/casino/db-logo.png" alt="DB Gaming" loading="lazy">
+            <h3>DB <em>CASINO</em></h3>
+            <p>Phí hoàn tối đa 1.5%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="casino-card casino-c">
+          <div class="casino-visual" aria-hidden="true">
+            <span class="casino-visual-glow"></span>
+            <img class="casino-dealer" src="/assets/casino/dg-dealer.png" alt="" loading="lazy">
+            <img class="casino-props" src="/assets/casino/dg-props.png" alt="" loading="lazy">
+          </div>
+          <div class="casino-body">
+            <span class="casino-live"><i></i>LIVE · DEALER 24/7</span>
+            <img class="casino-logo" src="/assets/casino/dg-logo.png" alt="Dream Gaming" loading="lazy">
+            <h3>DG <em>CASINO</em></h3>
+            <p>Phí hoàn tối đa 1.5%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="casino-card casino-d">
+          <div class="casino-visual" aria-hidden="true">
+            <span class="casino-visual-glow"></span>
+            <img class="casino-dealer" src="/assets/casino/wm-dealer.png" alt="" loading="lazy">
+            <img class="casino-props" src="/assets/casino/wm-props.png" alt="" loading="lazy">
+          </div>
+          <div class="casino-body">
+            <span class="casino-live"><i></i>LIVE · DEALER 24/7</span>
+            <img class="casino-logo" src="/assets/casino/wm-logo.png" alt="WM Casino" loading="lazy">
+            <h3>WM <em>CASINO</em></h3>
+            <p>Phí hoàn tối đa 1.5%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bắn cá ===== -->
+  <section class="section section-vibrant" id="fish">
+    <div class="container">
+      <div class="section-head"><h2 class="section-title">Bắn cá</h2></div>
+      <p class="section-sub">Trò chơi câu cá đỉnh cao — 8 sảnh bắn cá hấp dẫn, săn cá lớn đổi thưởng cực đã</p>
+      <div class="fish-lobby">
+        <div class="fish-lobby-hero">
+          <span class="fish-lobby-bubble b1"></span>
+          <span class="fish-lobby-bubble b2"></span>
+          <span class="fish-lobby-bubble b3"></span>
+          <span class="fish-lobby-bubble b4"></span>
+          <img src="/assets/fish/hero.webp" alt="Trò chơi câu cá LuckyWin" loading="lazy">
+          <a class="fish-hero-btn" href="/banca">Chơi ngay <span>→</span></a>
+        </div>
+        <div class="fish-lobby-grid">
+          <button class="fish-lobby-card" type="button" data-fish-provider="jili" aria-label="JILI Bắn cá"><img src="/assets/fish/jili.webp" alt="" width="158" height="150" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="tp" aria-label="TP Bắn cá"><img src="/assets/fish/tp.webp" alt="" width="159" height="157" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="cq9" aria-label="CQ9 Bắn cá"><img src="/assets/fish/cq9.webp" alt="" width="180" height="158" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="bbin" aria-label="BBIN Bắn cá"><img src="/assets/fish/bbin.webp" alt="" width="160" height="158" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="ka" aria-label="KA Bắn cá"><img src="/assets/fish/ka.webp" alt="" width="159" height="157" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="funta" aria-label="FunTa Bắn cá"><img src="/assets/fish/funta.webp" alt="" width="159" height="157" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="jdb" aria-label="JDB Bắn cá"><img src="/assets/fish/jdb.webp" alt="" width="160" height="157" loading="lazy"></button>
+          <button class="fish-lobby-card" type="button" data-fish-provider="fc" aria-label="FC Bắn cá"><img src="/assets/fish/fc.webp" alt="" width="159" height="156" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sports ===== -->
+  <section class="section" id="sports">
+    <div class="container">
+      <div class="section-head"><h2 class="section-title">Thể thao</h2></div>
+      <p class="section-sub">Kèo thể thao đỉnh cao — hoàn trả hấp dẫn mỗi tuần</p>
+      <div class="sports-grid">
+
+        <article class="sport-card sport-a">
+          <div class="sport-body">
+            <img class="sport-logo" src="/assets/sports/fb-logo.png" alt="FB SPORTS" loading="lazy">
+            <h3>FB SPORTS</h3>
+            <p>Phí hoàn tối đa 1.5%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+          <div class="sport-visual" aria-hidden="true">
+            <span class="sport-glow"></span>
+            <img class="sport-player" src="/assets/sports/fb-player.png" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <article class="sport-card sport-b">
+          <div class="sport-body">
+            <img class="sport-logo" src="/assets/sports/saba-logo.png" alt="SABA Sports" loading="lazy">
+            <h3>SABA Sports</h3>
+            <p>Phí hoàn tối đa 1.4%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+          <div class="sport-visual" aria-hidden="true">
+            <span class="sport-glow"></span>
+            <img class="sport-player" src="/assets/sports/saba-player.png" alt="" loading="lazy">
+          </div>
+        </article>
+
+        <article class="sport-card sport-c">
+          <div class="sport-body">
+            <img class="sport-logo" src="/assets/sports/cmd-logo.png" alt="CMD THỂ THAO" loading="lazy">
+            <h3>CMD THỂ THAO</h3>
+            <p>Phí hoàn tối đa 1.4%</p>
+            <button class="btn btn-white btn-sm casino-cta" type="button" data-soon>Vào trò chơi <span>→</span></button>
+          </div>
+          <div class="sport-visual" aria-hidden="true">
+            <span class="sport-glow"></span>
+            <img class="sport-player" src="/assets/sports/cmd-player.png" alt="" loading="lazy">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Promo ===== -->
+  <section class="section" id="promo">
+    <div class="container">
+      <div class="promo-banner">
+        <div class="promo-copy">
+          <span class="promo-eyebrow">🎁 ƯU ĐÃI THÀNH VIÊN MỚI</span>
+          <h3>Nhận ngay <span class="grad-gold">100.000đ</span> khi tạo tài khoản demo</h3>
+          <p>Đăng ký miễn phí, chơi thử Tài Xỉu LuckyWin và trải nghiệm toàn bộ giao diện sảnh game. Không cần nạp tiền thật.</p>
+        </div>
+        <div class="promo-actions">
+          <button class="btn btn-gold btn-lg" type="button" data-open-auth="register" data-auth="guest">Tạo tài khoản ngay</button>
+          <a class="btn btn-gold btn-lg" href="/game" data-auth="user" hidden>Vào chơi LuckyWin</a>
+          <a class="btn btn-ghost btn-lg" href="/game">🎲 Chơi thử Tài Xỉu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== App download ===== -->
+  <section class="section" id="app">
+    <div class="container">
+      <div class="app-banner">
+        <div class="app-copy">
+          <span class="hero-eyebrow">📱 ỨNG DỤNG LUCKYWIN</span>
+          <h3>Chơi Tài Xỉu mọi lúc, mọi nơi</h3>
+          <p>Giao diện tối ưu cho điện thoại, thao tác một chạm, đồng bộ số dư tức thì. Quét mã QR (minh họa) để cài đặt bản demo.</p>
+          <div class="qr-row">
+            <div class="qr-item"><div class="qr-box" data-qr="ios" aria-label="Mã QR minh họa cho iOS"></div><span>Tải cho iOS</span></div>
+            <div class="qr-item"><div class="qr-box" data-qr="android" aria-label="Mã QR minh họa cho Android"></div><span>Tải cho Android</span></div>
+          </div>
+        </div>
+        <div class="app-phone" aria-hidden="true">
+          <div class="phone-shell">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-top"><span class="phone-logo">Lucky<em>Win</em></span><span class="phone-bal">9.999.999đ</span></div>
+              <div class="phone-round">PHIÊN #1088 · TÀI XỈU 3D</div>
+              <div class="phone-dice"><span class="mini-die">5</span><span class="mini-die">6</span><span class="mini-die">4</span></div>
+              <div class="phone-total">TỔNG <strong>15</strong> · <span class="pt-tai">TÀI</span></div>
+              <div class="phone-bets"><span class="pb-x">XỈU</span><span class="pb-t">TÀI</span></div>
+              <div class="phone-btn">ĐẶT CƯỢC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Providers ===== -->
+  <section class="section providers-section">
+    <div class="container">
+      <div class="section-head"><h2 class="section-title">Nhà cung cấp trò chơi</h2></div>
+      <div class="providers-grid">
+        <span class="provider-logo p-violet">NOVA<span>PLAY</span></span>
+        <span class="provider-logo p-gold">GOLDEN<span>REEL</span></span>
+        <span class="provider-logo p-cyan">DRAGON<span>GATE</span></span>
+        <span class="provider-logo p-rose">PIXEL<span>SPIN</span></span>
+        <span class="provider-logo p-emerald">LUCKY<span>ACE</span></span>
+        <span class="provider-logo p-indigo">SKY<span>PLAY</span></span>
+        <span class="provider-logo p-orange">MEGA<span>SPIN</span></span>
+        <span class="provider-logo p-violet">CROWN<span>JACKPOT</span></span>
+        <span class="provider-logo p-cyan">STAR<span>LIGHT</span></span>
+        <span class="provider-logo p-gold">AURORA<span>GAMES</span></span>
+        <span class="provider-logo p-rose">JADE<span>STUDIO</span></span>
+        <span class="provider-logo p-emerald">TIGER<span>SOFT</span></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="support">
+  <div class="container footer-inner">
+    <div class="footer-badges">
+      <span class="footer-badge eighteen">🔞 18+</span>
+      <span class="footer-badge">🎮 Bản demo giải trí</span>
+      <span class="footer-badge">🚫 Không sử dụng tiền thật</span>
+      <span class="footer-badge">🔒 Dữ liệu lưu cục bộ</span>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Cờ bạc có thể gây nghiện, hãy chơi có trách nhiệm.</strong> LuckyWin là trang web demo phục vụ mục đích học tập và giải trí,
+      không tổ chức cá cược, không sử dụng tiền thật và không liên kết với bất kỳ thương hiệu cá cược nào.
+      Toàn bộ số dư, kết quả và phần thưởng trong game chỉ là dữ liệu mô phỏng được lưu trên máy của bạn.
+    </p>
+    <div class="footer-links">
+      <button type="button" data-soon>Trung tâm trợ giúp</button>
+      <button type="button" data-soon>Liên hệ chúng tôi</button>
+      <button type="button" data-soon>Điều khoản và quy định</button>
+      <a href="/game">Chơi LuckyWin</a>
+      <a href="/admin">Quản trị</a>
+    </div>
+    <div class="footer-copy">© 2026 LuckyWin Demo · Trang web chỉ phục vụ giải trí, không sử dụng tiền thật.</div>
+  </div>
+</footer>
+
+<a class="mini-games-badge" href="#featured" aria-label="Mini Games">
+  <span class="mg-ring"><img src="/assets/ui/mini-ring.png" alt=""></span>
+  <span class="mg-body">
+    <img class="mg-bg" src="/assets/ui/mini-badge-bg.png" alt="">
+    <img class="mg-title" src="/assets/ui/mini-title.png" alt="Mini Games">
+  </span>
+  <span class="mg-tag" aria-hidden="true"><span>XỈU</span></span>
+</a>
+
+<aside class="floating-rail" aria-label="Liên hệ nhanh">
+  <div class="rail-panel">
+    <div class="rail-themes" aria-hidden="true">
+      <span class="theme-dot dark"></span>
+      <span class="theme-dot light"></span>
+    </div>
+    <button class="rail-btn" type="button" data-soon>
+      <span class="rail-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="1.6"/><rect x="17.5" y="13" width="4" height="7" rx="1.6"/><path d="M19.5 20a3 3 0 0 1-3 2.5H13"/></svg>
+      </span>
+      <span class="rail-label">CSKH</span>
+    </button>
+    <button class="rail-btn rail-chat" type="button" data-soon>
+      <span class="rail-badge">99+</span>
+      <span class="rail-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.8 8.8 0 0 1-3.8-.8L3 21l1.9-4.9A8.4 8.4 0 1 1 21 11.5Z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="rail-label">Phòng chat</span>
+    </button>
+    <button class="rail-btn" type="button" data-soon>
+      <span class="rail-ico">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 11.3 20.6 3.5c.8-.4 1.6.4 1.3 1.2l-7.3 17.1c-.3.8-1.4.8-1.8.1l-2.7-6.5-6.6-2.8c-.9-.4-.8-1.5.1-1.3Z"/><path d="m10.9 14.4 5.4-6.4-4.3 7.2.6 3.2-1.7-4Z" fill="#4a47e6" opacity=".9"/></svg>
+      </span>
+      <span class="rail-label">Cộng đồng</span>
+    </button>
+    <a class="rail-btn" href="#app">
+      <span class="rail-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+      </span>
+      <span class="rail-label">TẢI APP</span>
+    </a>
+    <button class="rail-btn rail-top" type="button" id="backToTop">
+      <span class="rail-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16.5V8M8.5 11.5 12 8l3.5 3.5"/></svg>
+      </span>
+      <span class="rail-label">Về đầu</span>
+    </button>
+  </div>
+  <button class="rail-fold" type="button" id="railFold" aria-label="Thu gọn thanh tiện ích">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 5 7 7-7 7"/><path d="m13 5 7 7-7 7"/></svg>
+  </button>
+</aside>
+
+<div class="fish-provider-layer" id="fishProviderModal" hidden></div>
+<div class="fish-splash-layer" id="fishSplash" hidden></div>
+<div class="fish-play-layer" id="fishPlay" hidden>
+  <canvas id="fishCanvas" aria-label="Game bắn cá demo"></canvas>
+  <div class="fish-play-hud">
+    <div class="fish-hud-left">
+      <span class="fish-hud-emoji" id="fishHudEmoji">🎣</span>
+      <div class="fish-hud-title">
+        <strong id="fishHudTitle">Bắn cá demo</strong>
+        <small><span id="fishHudStage">Màn 1</span> · <span id="fishHudBest">Kỷ lục 0</span> · <span id="fishHudWallet" class="fish-hud-wallet">Chơi thử</span></small>
+      </div>
+    </div>
+    <div class="fish-hud-stats">
+      <span class="fish-stat">🪙 <b id="fishHudCoins">10.000</b></span>
+      <span class="fish-stat">🐟 <b id="fishHudCatch">0</b></span>
+      <span class="fish-stat fish-stat-combo" id="fishHudComboWrap">🔥 Combo <b id="fishHudCombo">x1</b></span>
+    </div>
+    <div class="fish-hud-btns">
+      <button class="fish-hud-btn" type="button" id="fishHudAuto" aria-pressed="false" title="Bật/tắt bắn tự động">🤖 <span class="fish-hud-btn-txt">Tự động</span></button>
+      <button class="fish-hud-btn" type="button" id="fishHudSound" aria-pressed="true" aria-label="Bật/tắt âm thanh" title="Âm thanh">🔊</button>
+      <button class="fish-hud-exit" type="button" id="fishHudExit">✕ Thoát</button>
+    </div>
+  </div>
+  <div class="fish-stage-bar">
+    <div class="fish-stage-track"><span id="fishStageFill"></span></div>
+    <span class="fish-stage-label" id="fishStageLabel">Màn 1 · 0/8</span>
+  </div>
+  <div class="fish-stage-banner" id="fishStageBanner" aria-live="polite">
+    <strong id="fishStageBannerTitle">MÀN 1</strong>
+    <span id="fishStageBannerSub">Sẵn sàng bắn cá!</span>
+  </div>
+  <div class="fish-bottom-bar">
+    <div class="fish-bet-group">
+      <span class="fish-bet-label">Mức bắn</span>
+      <div class="fish-bet-btns" id="fishBetGroup">
+        <button type="button" class="fish-bet-btn active" data-bet="0" title="100 xu / phát">x1</button>
+        <button type="button" class="fish-bet-btn" data-bet="1" title="300 xu / phát">x3</button>
+        <button type="button" class="fish-bet-btn" data-bet="2" title="500 xu / phát">x5</button>
+        <button type="button" class="fish-bet-btn" data-bet="3" title="1.000 xu / phát">x10</button>
+      </div>
+    </div>
+    <button type="button" class="fish-skill-btn" id="fishSkillBtn">
+      <span class="fish-skill-ico">⚡</span>
+      <span>Kỹ năng</span>
+      <b id="fishSkillPct">0%</b>
+    </button>
+  </div>
+  <div class="fish-skill-rail" id="fishSkillRail" hidden>
+    <button type="button" class="fish-rail-btn fish-rail-freeze" id="fishRailFreeze" title="Đóng băng toàn bộ mục tiêu 3 giây">
+      <span class="fish-rail-ico">🎯</span>
+      <span class="fish-rail-name">Khóa</span>
+      <b class="fish-rail-sub" id="fishFreezeSub">Sẵn sàng</b>
+    </button>
+    <button type="button" class="fish-rail-btn fish-rail-hammer" id="fishRailHammer" title="Búa trời giáng vào boss hoặc cá lớn">
+      <span class="fish-rail-ico">⚒️</span>
+      <span class="fish-rail-name">Búa</span>
+      <b class="fish-rail-sub" id="fishHammerSub">Sẵn sàng</b>
+    </button>
+    <button type="button" class="fish-rail-btn fish-rail-storm" id="fishRailStorm" title="Sấm sét quét sạch cá (tích đầy năng lượng)">
+      <span class="fish-rail-ico">⚡</span>
+      <span class="fish-rail-name">Sấm sét</span>
+      <b class="fish-rail-sub" id="fishStormSub">0%</b>
+    </button>
+    <button type="button" class="fish-rail-btn fish-rail-auto" id="fishRailAuto" title="Bật/tắt bắn tự động">
+      <span class="fish-rail-ico">🤖</span>
+      <span class="fish-rail-name">Tự động</span>
+      <b class="fish-rail-sub" id="fishAutoSub">Tắt</b>
+    </button>
+  </div>
+  <div class="fish-play-hint" id="fishPlayHint">Di chuyển chuột để ngắm · Giữ để bắn · Space kỹ năng</div>
+  <div class="fish-refill" id="fishRefill" hidden>
+    <div class="fish-refill-card">
+      <strong id="fishRefillTitle">Hết xu demo!</strong>
+      <span id="fishRefillText">Bạn đã bắn hết 10.000 xu demo.</span>
+      <button type="button" id="fishRefillBtn">Chơi lại · Nhận 10.000 xu</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+<script src="/js/fish.js"></script>
+</body>
+</html>

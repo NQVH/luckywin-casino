@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trung tâm tài khoản — LuckyWin</title>
+  <meta name="description" content="Trung tâm tài khoản LuckyWin: thông tin cá nhân, VIP, chuyển quỹ, hũ tích lũy, lịch sử cược, giao dịch và kết quả mở thưởng.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/account.css">
+</head>
+<body class="page-account">
+
+<header class="site-header account-header">
+  <div class="header-top">
+    <div class="container header-top-inner">
+      <a class="brand" href="/" aria-label="LuckyWin - Trang chủ">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#brandGrad)"/>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="3.4" fill="#fff"/>
+          <circle cx="32" cy="16" r="3.4" fill="#fde68a"/>
+          <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+          <circle cx="16" cy="32" r="3.4" fill="#fde68a"/>
+          <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+        </svg>
+        <span>
+          <span class="brand-text">Lucky<em>Win</em></span>
+          <span class="brand-sub">Sảnh game demo</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="auth-guest" data-auth="guest">
+          <button class="btn btn-ghost" type="button" data-open-auth="login">Đăng nhập</button>
+          <button class="btn btn-primary" type="button" data-open-auth="register">Đăng ký</button>
+        </div>
+        <div class="auth-user" data-auth="user" hidden>
+          <div class="wallet-pill" title="Số dư ví">
+            <span class="wallet-coin">🪙</span>
+            <span data-balance>0</span><span class="unit">đ</span>
+          </div>
+          <button class="btn btn-gold" type="button" data-open-deposit>Nạp tiền</button>
+          <div class="user-box">
+            <button class="user-menu-toggle" type="button" aria-haspopup="true">
+              <span class="avatar" data-avatar>U</span>
+              <span class="user-meta">
+                <strong data-username>user</strong>
+                <small>Tài khoản</small>
+              </span>
+              <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="user-dropdown">
+              <a href="/">🏠 Trang chủ</a>
+              <a href="/game">🎲 Chơi LuckyWin</a>
+              <a href="/account">👤 Trung tâm tài khoản</a>
+              <a href="/admin" data-admin-only hidden>🛠️ Trang quản trị <span class="dropdown-badge">ADMIN</span></a>
+              <div class="divider"></div>
+              <button type="button" class="danger" data-logout>⎋ Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Điều hướng chính">
+    <div class="container nav-inner">
+      <a class="nav-link" href="/"><span class="nav-ico">🏠</span>Trang chủ</a>
+      <a class="nav-link" href="/game"><span class="nav-ico">🎲</span>LuckyWin<span class="nav-new">HOT</span></a>
+      <a class="nav-link" href="/#draws"><span class="nav-ico">🎯</span>Xổ số</a>
+      <a class="nav-link" href="/#casino"><span class="nav-ico">♠️</span>Casino</a>
+      <a class="nav-link" href="/#featured"><span class="nav-ico">🎰</span>Nổ hũ<span class="nav-hot">HOT</span></a>
+      <a class="nav-link" href="/#fish"><span class="nav-ico">🐟</span>Bắn cá</a>
+      <a class="nav-link" href="/#sports"><span class="nav-ico">⚽</span>Thể thao</a>
+      <a class="nav-link" href="/#featured"><span class="nav-ico">🃏</span>Game bài</a>
+      <a class="nav-link" href="/#featured"><span class="nav-ico">🐓</span>Đá gà</a>
+      <a class="nav-link" href="/#promo"><span class="nav-ico">🎁</span>Ưu đãi</a>
+      <a class="nav-link" href="#support" data-nav="support"><span class="nav-ico">🎧</span>Hỗ trợ</a>
+    </div>
+  </nav>
+</header>
+
+<div class="account-gate" id="accountGate" hidden>
+  <div class="gate-card">
+    <div class="gate-icon">👤</div>
+    <h2>Trung tâm tài khoản</h2>
+    <p>Đăng nhập để xem thông tin cá nhân, số dư, lịch sử cược, giao dịch và kết quả mở thưởng.</p>
+    <div class="gate-actions">
+      <button class="btn btn-primary" type="button" data-open-auth="login">Đăng nhập</button>
+      <button class="btn btn-ghost" type="button" data-open-auth="register">Đăng ký</button>
+      <a class="btn btn-ghost" href="/">Về trang chủ</a>
+    </div>
+    <div class="demo-creds">Tài khoản admin: <code>admin</code> / <code>admin123</code> · Số dư 9.999.999đ</div>
+  </div>
+</div>
+
+<main class="account-main container" id="accountMain" hidden>
+  <div class="account-shell">
+    <aside class="account-side">
+      <div class="side-profile">
+        <div class="side-avatar"><span data-avatar>U</span></div>
+        <div class="side-user">
+          <strong data-username>user</strong>
+          <small id="joinedLabel">Gia nhập ngày thứ 1</small>
+        </div>
+        <span class="side-vip" id="sideVip">VIP0</span>
+      </div>
+
+      <div class="side-wallet">
+        <div class="sw-label">Tổng số dư</div>
+        <div class="sw-value"><span data-balance>0</span><span class="unit">đ</span></div>
+        <div class="sw-actions">
+          <button type="button" class="sw-action" data-open-deposit><span class="sw-ico">💳</span>Nạp tiền</button>
+          <button type="button" class="sw-action" data-nav="transfer"><span class="sw-ico">⇄</span>Chuyển quỹ</button>
+          <button type="button" class="sw-action" data-nav="funds"><span class="sw-ico">💼</span>Rút tiền</button>
+        </div>
+      </div>
+
+      <nav class="side-menu" aria-label="Menu tài khoản">
+        <button class="side-link active" type="button" data-section="profile"><span class="sl-ico">👤</span>Thông tin cá nhân</button>
+        <button class="side-link" type="button" data-section="vip"><span class="sl-ico">👑</span>Trung tâm VIP</button>
+        <button class="side-link" type="button" data-section="transfer"><span class="sl-ico">⇄</span>Chuyển quỹ</button>
+        <button class="side-link" type="button" data-section="prize"><span class="sl-ico">🏦</span>Hũ tích lũy</button>
+        <button class="side-link" type="button" data-section="funds"><span class="sl-ico">💼</span>Quỹ tiền</button>
+        <button class="side-link" type="button" data-section="winloss"><span class="sl-ico">📊</span>Lịch sử thắng thua</button>
+        <button class="side-link" type="button" data-section="txdetail"><span class="sl-ico">🧾</span>Chi tiết giao dịch</button>
+        <button class="side-link" type="button" data-section="history"><span class="sl-ico">📜</span>Lịch sử</button>
+        <button class="side-link" type="button" data-section="inbox"><span class="sl-ico">✉️</span>Hôm thư <span class="side-dot" id="inboxBadge" hidden>1</span></button>
+        <button class="side-link" type="button" data-section="support"><span class="sl-ico">🎧</span>Trung tâm trợ giúp</button>
+        <button class="side-link" type="button" data-section="draws"><span class="sl-ico">🎯</span>Kết quả mở thưởng</button>
+      </nav>
+    </aside>
+
+    <section class="account-content">
+
+      <!-- ===== Thông tin cá nhân ===== -->
+      <div class="acc-panel active" data-panel="profile">
+        <div class="acc-head">
+          <div>
+            <h1>Thông tin cá nhân</h1>
+            <p>Quản lý thông tin tài khoản, bảo mật và phương thức rút tiền.</p>
+          </div>
+        </div>
+        <div class="acc-card">
+          <h3 class="card-title">Thông tin cơ bản</h3>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Tài khoản</span>
+              <div class="info-value"><strong data-username>admin</strong></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Họ tên</span>
+              <div class="info-value"><span>Chưa cập nhật</span><button class="outline-btn" type="button" data-soon>Liên hệ CSKH để thay đổi</button></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Ngày tham gia</span>
+              <div class="info-value"><strong id="profileJoinedDate">—</strong></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Cấp độ thành viên</span>
+              <div class="info-value"><strong id="profileVip">VIP0</strong><span class="muted" id="profilePoints">0 điểm</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-card">
+          <h3 class="card-title">Bảo mật tài khoản</h3>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Tài khoản Google</span>
+              <div class="info-value"><span class="status-muted">Chưa liên kết</span><button class="outline-btn" type="button" data-soon>Liên kết</button></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Liên kết Email</span>
+              <div class="info-value"><span class="status-muted">Chưa liên kết</span><button class="outline-btn" type="button" data-soon>Liên kết</button></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Số điện thoại</span>
+              <div class="info-value"><span class="status-muted">Chưa xác nhận</span><button class="outline-btn" type="button" data-soon>Xác nhận</button></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Mật khẩu đăng nhập</span>
+              <div class="info-value"><span class="dots-pass">••••••</span><button class="solid-btn" type="button" data-soon>Thay đổi</button></div>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Mật khẩu giao dịch</span>
+              <div class="info-value"><span class="status-muted">Quý khách chưa đặt mật khẩu giao dịch</span><button class="solid-btn" type="button" data-soon>Cài đặt</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-card">
+          <div class="card-head-row">
+            <h3 class="card-title">Phương thức rút tiền</h3>
+            <span class="muted small">Số lượng tài khoản: 06</span>
+          </div>
+          <div class="tabs-mini" role="tablist" aria-label="Loại tiền rút">
+            <button class="active" type="button" data-withdraw-tab="VND">VND</button>
+            <button type="button" data-withdraw-tab="USDT">USDT</button>
+          </div>
+          <div class="withdraw-grid" id="withdrawGrid">
+            <button class="withdraw-add" type="button" data-soon><span class="wa-plus">＋</span><span>Thêm vào</span></button>
+            <div class="withdraw-slot">Ngân hàng<br><small>Chưa liên kết</small></div>
+            <div class="withdraw-slot">Ví điện tử<br><small>Chưa liên kết</small></div>
+            <div class="withdraw-slot">USDT TRC20<br><small>Chưa liên kết</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Trung tâm VIP ===== -->
+      <div class="acc-panel" data-panel="vip">
+        <div class="acc-head">
+          <div>
+            <h1>Trung tâm VIP</h1>
+            <p>Tích lũy điểm cược để nâng cấp VIP và nhận thưởng nạp, thưởng tuần, thưởng tháng.</p>
+          </div>
+        </div>
+
+        <div class="vip-hero">
+          <div class="vip-badge" aria-hidden="true">VIP <span id="vipLevelBig">0</span></div>
+          <div class="vip-progress-wrap">
+            <div class="vip-prog-head">
+              <span>Điểm nạp cược: <strong id="vipPoints">0</strong></span>
+              <span id="vipNextLabel">Mốc kế tiếp: <strong>100</strong></span>
+            </div>
+            <div class="vip-bar"><span id="vipBar" style="width: 0%"></span></div>
+            <div class="vip-marks" id="vipMarks"><span>LV0</span><span>LV1</span><span>LV2</span><span>LV3</span><span>LV4</span></div>
+          </div>
+          <div class="vip-reward-box">
+            <small>Chờ nhận thưởng</small>
+            <strong id="vipPending">0</strong>
+            <button class="outline-btn" type="button" data-soon>Nhận thưởng</button>
+          </div>
+        </div>
+
+        <div class="vip-tiers" id="vipTiers" aria-label="Các cấp VIP"></div>
+
+        <div class="acc-card">
+          <div class="card-head-row">
+            <h3 class="card-title" id="vipRewardTitle">VIP1 Lợi ích cấp độ</h3>
+            <span class="muted small" id="vipRewardMeta">Điểm giữ hạng: 0</span>
+          </div>
+          <div class="reward-grid">
+            <div class="reward-card">
+              <div class="reward-ico">💰</div>
+              <div class="reward-main"><small>Thưởng nạp</small><strong id="rewardDeposit">5.000</strong><span class="lock-chip">🔒 Chưa đạt</span></div>
+              <p id="rewardDepositNote">Lên cấp độ VIP1 có thể nhận được 5.000</p>
+            </div>
+            <div class="reward-card">
+              <div class="reward-ico">🧧</div>
+              <div class="reward-main"><small>Thưởng hàng tuần</small><strong id="rewardWeekly">2.500</strong><span class="lock-chip">🔒 Chưa đạt</span></div>
+              <p id="rewardWeeklyNote">Lên cấp độ VIP1 có thể nhận được 2.500</p>
+            </div>
+            <div class="reward-card">
+              <div class="reward-ico">🎁</div>
+              <div class="reward-main"><small>Thưởng hàng tháng</small><strong id="rewardMonthly">5.000</strong><span class="lock-chip">🔒 Chưa đạt</span></div>
+              <p id="rewardMonthlyNote">Lên cấp độ VIP1 có thể nhận được 5.000</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-card policy-card">
+          <h3 class="card-title">Chính sách thưởng VIP</h3>
+          <ol class="policy-list">
+            <li>Chỉ cần đặt cược đạt đủ số tiền cược quy định, bạn sẽ được nâng lên cấp độ VIP phù hợp với điều kiện đã nêu (Hoạt động VIP này không áp dụng vòng đơn cược xổ số).</li>
+            <li>Vào 00:00 thứ 2 hàng tuần, bạn sẽ nhận được tiền thưởng tương ứng theo cấp độ VIP của bạn.</li>
+            <li>Vào 00:00 ngày 1 hàng tháng, bạn sẽ nhận được tiền thưởng thưởng theo cấp độ VIP của bạn.</li>
+            <li>Trong tháng đó, hội viên cần duy trì tiền cược theo quy định để giữ cấp bậc VIP. Nếu không đáp ứng đủ điều kiện cấp bậc VIP sẽ bị hạ xuống.</li>
+            <li>Tiền thưởng nhận được cần đạt 1 vòng cược.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- ===== Chuyển quỹ ===== -->
+      <div class="acc-panel" data-panel="transfer">
+        <div class="acc-head">
+          <div>
+            <h1>Chuyển quỹ</h1>
+            <p>Chuyển tiền qua lại giữa số dư chính và Hũ tích lũy nội bộ, miễn phí và tức thì.</p>
+          </div>
+        </div>
+        <div class="transfer-layout">
+          <div class="acc-card transfer-card">
+            <div class="transfer-balances">
+              <div class="tb-box">
+                <small>Số dư chính</small>
+                <strong id="transferMain">0đ</strong>
+                <span>Có thể dùng để đặt cược</span>
+              </div>
+              <div class="tb-arrow">⇄</div>
+              <div class="tb-box tb-wallet">
+                <small>Hũ tích lũy</small>
+                <strong id="transferWallet">0đ</strong>
+                <span>Quỹ tiền tiết kiệm demo</span>
+              </div>
+            </div>
+            <form class="transfer-form" id="transferForm" novalidate>
+              <label class="filter-field">
+                <span>Chuyển từ</span>
+                <select id="transferSource">
+                  <option value="main">Số dư chính</option>
+                  <option value="wallet">Hũ tích lũy</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Đến</span>
+                <select id="transferTarget" disabled>
+                  <option value="wallet">Hũ tích lũy</option>
+                  <option value="main">Số dư chính</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Số tiền</span>
+                <div class="amount-input"><input id="transferAmount" type="number" inputmode="numeric" min="1000" step="1000" placeholder="Nhập số tiền"><em>đ</em></div>
+              </label>
+              <div class="quick-amounts">
+                <button type="button" data-amount="100000">100.000</button>
+                <button type="button" data-amount="500000">500.000</button>
+                <button type="button" data-amount="1000000">1.000.000</button>
+                <button type="button" data-amount="5000000">5.000.000</button>
+              </div>
+              <p class="form-error" id="transferError" hidden></p>
+              <button class="btn btn-primary btn-block" type="submit" id="transferSubmit">Xác nhận chuyển quỹ</button>
+            </form>
+          </div>
+          <div class="acc-card transfer-note-card">
+            <h3 class="card-title">Lưu ý chuyển quỹ</h3>
+            <ul class="bullet-list">
+              <li>Số tiền chuyển tối thiểu <strong>1.000đ</strong>.</li>
+              <li>Chuyển quỹ nội bộ được xử lý ngay lập tức, không mất phí.</li>
+              <li>Số dư chính dùng để đặt cược; Hũ tích lũy dùng để tích lũy và theo dõi thu nhập.</li>
+              <li>Có thể chuyển ngược từ Hũ tích lũy về Số dư chính bất cứ lúc nào.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Hũ tích lũy ===== -->
+      <div class="acc-panel" data-panel="prize">
+        <div class="acc-head">
+          <div>
+            <h1>Hũ tích lũy</h1>
+            <p>Theo dõi số tiền tích lũy và biến động thu nhập của bạn.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-nav="transfer">Lịch sử chuyển vào</button>
+        </div>
+        <div class="prize-layout">
+          <div class="prize-main">
+            <div class="prize-balance-card">
+              <div>
+                <small>Tổng số tiền (VND)</small>
+                <strong id="prizeBalance">0</strong>
+              </div>
+              <div class="prize-actions">
+                <button class="btn btn-white btn-sm" type="button" data-nav="transfer">Chuyển vào</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-nav="transfer">Chuyển ra</button>
+              </div>
+            </div>
+            <div class="prize-stats">
+              <div class="prize-stat"><small>Tổng thu nhập (VND)</small><strong id="prizeIncome">0</strong><span class="ps-ico">📈</span></div>
+              <div class="prize-stat"><small>Lợi nhuận hôm nay (VND)</small><strong id="prizeToday">0</strong><span class="ps-ico">💹</span></div>
+            </div>
+            <div class="acc-card chart-card">
+              <h3 class="card-title">📊 Biểu đồ tổng thu nhập</h3>
+              <div class="chart-wrap" id="prizeChart"></div>
+            </div>
+            <div class="acc-card">
+              <h3 class="card-title">Chi tiết về Hũ Tích Lũy</h3>
+              <div class="faq-list">
+                <details open>
+                  <summary>Lãi suất Hũ Tích Lũy</summary>
+                  <p>Số dư của bạn được chuyển vào Hũ Tích Lũy sau khi thanh toán và bắt đầu tính lãi ngay lập tức. Lãi suất được tính theo ngày và được hạch toán hằng ngày trên số dư hiện tại.</p>
+                </details>
+                <details>
+                  <summary>Điều kiện chuyển vào và rút tiền từ Hũ Tích Lũy</summary>
+                  <p>Bạn có thể chuyển tiền qua lại giữa số dư chính và Hũ Tích Lũy bất cứ lúc nào. Số tiền tối thiểu mỗi lần chuyển là 1.000đ.</p>
+                </details>
+                <details>
+                  <summary>Làm thế nào để tăng thu nhập từ Hũ Tích Lũy?</summary>
+                  <p>Hũ Tích Lũy là dịch vụ quản lý tiền tệ, giúp bạn chuyển tiền vào để tích lũy và sinh lời. Bạn có thể chuyển thêm tiền vào bất cứ lúc nào để tăng thu nhập.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+          <aside class="acc-card prize-side">
+            <div class="card-head-row">
+              <h3 class="card-title">Chi tiết thu nhập</h3>
+              <span class="muted small">Hôm nay</span>
+            </div>
+            <div id="prizeTransfers"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ===== Quỹ tiền ===== -->
+      <div class="acc-panel" data-panel="funds">
+        <div class="acc-head">
+          <div>
+            <h1>Quỹ tiền</h1>
+            <p>Tổng quan số dư ví của bạn và số dư tại các nhà cung cấp trò chơi.</p>
+          </div>
+          <div class="acc-total-assets">Tổng tài sản: <strong id="fundsTotal">0đ</strong></div>
+        </div>
+        <div class="acc-card">
+          <h3 class="card-title">Số dư của tôi</h3>
+          <div class="funds-top">
+            <div class="funds-tiles">
+              <div class="fund-tile"><small>💵 Số dư</small><strong id="fundMain">0</strong><span class="fund-unit">đ</span></div>
+              <div class="fund-tile"><small>⏳ Số dư đang chuyển</small><strong>0</strong><span class="fund-unit">đ</span></div>
+              <div class="fund-tile"><small>🎮 Số dư dùng demo</small><strong id="fundDemo">0</strong><span class="fund-unit">đ</span></div>
+              <div class="fund-tile"><small>🕒 Số dư chờ xử lý</small><strong>0</strong><span class="fund-unit">đ</span></div>
+            </div>
+            <div class="funds-quick">
+              <button type="button" class="funds-quick-btn" data-nav="winloss"><span>📊</span>Thắng thua</button>
+              <button type="button" class="funds-quick-btn" data-nav="transfer"><span>💼</span>Quỹ tiền</button>
+            </div>
+          </div>
+        </div>
+        <div class="acc-card">
+          <h3 class="card-title">Số dư thuộc bên thứ 3</h3>
+          <div class="provider-bal-grid" id="providerBalGrid"></div>
+        </div>
+      </div>
+
+      <!-- ===== Lịch sử thắng thua ===== -->
+      <div class="acc-panel" data-panel="winloss">
+        <div class="acc-head">
+          <div>
+            <h1>Lịch sử thắng thua</h1>
+            <p>Tổng hợp kết quả thắng thua theo từng ngày.</p>
+          </div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-tabs" role="tablist" aria-label="Sảnh thắng thua">
+            <button class="acc-tab active" type="button" data-wl-tab="taixiu">Tài Xỉu 3D</button>
+            <button class="acc-tab" type="button" data-wl-tab="xoso">Xổ số</button>
+            <button class="acc-tab" type="button" data-wl-tab="casino">Casino</button>
+          </div>
+          <div class="acc-filters" data-filter="winloss">
+            <div class="filter-row">
+              <div class="filter-field">
+                <span>Thời gian</span>
+                <div class="time-range">
+                  <input type="date" data-filter-from aria-label="Từ ngày">
+                  <span>đến</span>
+                  <input type="date" data-filter-to aria-label="Đến ngày">
+                </div>
+              </div>
+              <div class="range-btns">
+                <button type="button" class="range-btn" data-range="today">Hôm nay</button>
+                <button type="button" class="range-btn" data-range="yesterday">Hôm qua</button>
+                <button type="button" class="range-btn active" data-range="7d">7 ngày gần đây</button>
+                <button type="button" class="range-btn" data-range="15d">15 ngày gần đây</button>
+                <button type="button" class="range-btn" data-range="30d">30 ngày gần đây</button>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-filter-action="search">Tìm kiếm</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-filter-action="reset">Đặt lại</button>
+            </div>
+          </div>
+          <div class="acc-table-wrap" id="winlossTableWrap"></div>
+          <div class="acc-empty" id="winlossEmpty" hidden></div>
+          <div class="acc-totals" id="winlossTotals"></div>
+          <div class="acc-pager" id="winlossPager"></div>
+        </div>
+      </div>
+
+      <!-- ===== Chi tiết giao dịch ===== -->
+      <div class="acc-panel" data-panel="txdetail">
+        <div class="acc-head">
+          <div>
+            <h1>Chi tiết giao dịch</h1>
+            <p>Có thể xem lịch sử giao dịch 90 ngày gần nhất.</p>
+          </div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-filters" data-filter="txdetail">
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>Phương thức</span>
+                <select data-filter-select="method">
+                  <option value="all">Toàn bộ</option>
+                  <option value="Ví LuckyWin">Ví LuckyWin</option>
+                  <option value="Hệ thống">Hệ thống</option>
+                  <option value="Hũ tích lũy">Hũ tích lũy</option>
+                  <option value="Quản trị">Quản trị</option>
+                </select>
+              </label>
+              <div class="filter-field">
+                <span>Thời gian</span>
+                <div class="time-range">
+                  <input type="date" data-filter-from aria-label="Từ ngày">
+                  <span>đến</span>
+                  <input type="date" data-filter-to aria-label="Đến ngày">
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div class="range-btns">
+                <button type="button" class="range-btn" data-range="today">Hôm nay</button>
+                <button type="button" class="range-btn" data-range="yesterday">Hôm qua</button>
+                <button type="button" class="range-btn active" data-range="7d">7 ngày gần đây</button>
+                <button type="button" class="range-btn" data-range="30d">30 ngày gần đây</button>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-filter-action="search">Tìm kiếm</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-filter-action="reset">Đặt lại</button>
+            </div>
+          </div>
+          <div class="acc-table-wrap" id="txdetailTableWrap"></div>
+          <div class="acc-empty" id="txdetailEmpty" hidden></div>
+          <div class="acc-pager" id="txdetailPager"></div>
+        </div>
+      </div>
+
+      <!-- ===== Lịch sử ===== -->
+      <div class="acc-panel" data-panel="history">
+        <div class="acc-head">
+          <div>
+            <h1>Lịch sử</h1>
+            <p>Lịch sử đặt cược theo từng sảnh game.</p>
+          </div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-tabs acc-tabs-scroll" role="tablist" aria-label="Sảnh lịch sử">
+            <button class="acc-tab active" type="button" data-history-tab="taixiu">Tài Xỉu 3D</button>
+            <button class="acc-tab" type="button" data-history-tab="xoso">Xổ số</button>
+            <button class="acc-tab" type="button" data-history-tab="wingo">Wingo</button>
+            <button class="acc-tab" type="button" data-history-tab="sicbo">Sicbo</button>
+            <button class="acc-tab" type="button" data-history-tab="casino">Casino</button>
+            <button class="acc-tab" type="button" data-history-tab="nohu">Nổ hũ</button>
+            <button class="acc-tab" type="button" data-history-tab="fish">Bắn cá</button>
+            <button class="acc-tab" type="button" data-history-tab="sports">Thể thao</button>
+            <button class="acc-tab" type="button" data-history-tab="cards">Game bài</button>
+            <button class="acc-tab" type="button" data-history-tab="cock">Đá gà</button>
+          </div>
+          <div class="acc-filters" data-filter="history">
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>Kiểu cược</span>
+                <select data-filter-select="betType">
+                  <option value="all">Toàn bộ</option>
+                  <option value="tai">TÀI</option>
+                  <option value="xiu">XỈU</option>
+                  <option value="bao">BÃO</option>
+                  <option value="sum">Cược tổng</option>
+                </select>
+              </label>
+              <div class="filter-field">
+                <span>Thời gian</span>
+                <div class="time-range">
+                  <input type="date" data-filter-from aria-label="Từ ngày">
+                  <span>đến</span>
+                  <input type="date" data-filter-to aria-label="Đến ngày">
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div class="range-btns">
+                <button type="button" class="range-btn" data-range="today">Hôm nay</button>
+                <button type="button" class="range-btn" data-range="yesterday">Hôm qua</button>
+                <button type="button" class="range-btn active" data-range="7d">7 ngày gần đây</button>
+                <button type="button" class="range-btn" data-range="15d">15 ngày gần đây</button>
+                <button type="button" class="range-btn" data-range="30d">30 ngày gần đây</button>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-filter-action="search">Tìm kiếm</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-filter-action="reset">Đặt lại</button>
+            </div>
+          </div>
+          <div class="acc-table-wrap" id="historyTableWrap"></div>
+          <div class="acc-empty" id="historyEmpty" hidden></div>
+          <div class="acc-totals" id="historyTotals"></div>
+          <div class="acc-pager" id="historyPager"></div>
+        </div>
+      </div>
+
+      <!-- ===== Hôm thư ===== -->
+      <div class="acc-panel" data-panel="inbox">
+        <div class="acc-head">
+          <div>
+            <h1>Hôm thư</h1>
+            <p>Tin nhắn và thông báo từ LuckyWin.</p>
+          </div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-tabs" role="tablist" aria-label="Hộp thư">
+            <button class="acc-tab active" type="button" data-inbox-tab="messages">Tin nhắn</button>
+            <button class="acc-tab" type="button" data-inbox-tab="notifications">Thông báo <span class="tab-badge" id="notifBadge" hidden>1</span></button>
+          </div>
+          <div class="inbox-list" id="inboxList"></div>
+          <div class="acc-empty" id="inboxEmpty" hidden></div>
+          <div class="acc-pager" id="inboxPager"></div>
+        </div>
+      </div>
+
+      <!-- ===== Trung tâm trợ giúp ===== -->
+      <div class="acc-panel" data-panel="support">
+        <div class="acc-head">
+          <div>
+            <h1>Trung tâm trợ giúp</h1>
+            <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7.</p>
+          </div>
+        </div>
+        <div class="support-grid">
+          <button class="support-card" type="button" data-soon><span class="sup-ico">💬</span><strong>Chat CSKH</strong><small>Phản hồi trong 1 phút</small></button>
+          <button class="support-card" type="button" data-soon><span class="sup-ico">📞</span><strong>Hotline 24/7</strong><small>1900 0000 · Miễn phí</small></button>
+          <button class="support-card" type="button" data-soon><span class="sup-ico">📧</span><strong>Email</strong><small>support@luckywin.demo</small></button>
+          <button class="support-card" type="button" data-soon><span class="sup-ico">✈️</span><strong>Telegram</strong><small>@LuckyWinSupport</small></button>
+        </div>
+        <div class="acc-card">
+          <h3 class="card-title">Câu hỏi thường gặp</h3>
+          <div class="faq-list">
+            <details open>
+              <summary>Tài khoản demo có mất tiền thật không?</summary>
+              <p>Không. LuckyWin là bản demo giải trí, toàn bộ số dư và phần thưởng là tiền ảo được lưu trên máy của bạn, không sử dụng tiền thật.</p>
+            </details>
+            <details>
+              <summary>Làm sao để nạp hoặc rút tiền?</summary>
+              <p>Bản demo không hỗ trợ nạp/rút tiền thật. Bạn có thể dùng nút <strong>Nạp tiền</strong> để xem số dư hiện tại, hoặc dùng <strong>Chuyển quỹ</strong> để chuyển qua lại giữa số dư chính và Hũ tích lũy.</p>
+            </details>
+            <details>
+              <summary>Cách chơi Tài Xỉu LuckyWin?</summary>
+              <p>Vào mục <a href="/game">Chơi LuckyWin</a>: mỗi phiên có 15 giây đặt cược và 5 giây lắc. Chọn TÀI (tổng 11–18), XỈU (tổng 3–10), BÃO (bộ ba) hoặc cược tổng chính xác.</p>
+            </details>
+            <details>
+              <summary>Làm sao để đổi mật khẩu?</summary>
+              <p>Vui lòng liên hệ CSKH để được hỗ trợ đổi mật khẩu trong bản demo này.</p>
+            </details>
+          </div>
+        </div>
+        <div class="support-guides">
+          <div class="guide-card"><span>💳</span><strong>Hướng dẫn nạp tiền</strong><small>Chi tiết các bước nạp tiền demo</small></div>
+          <div class="guide-card"><span>🏦</span><strong>Hướng dẫn rút tiền</strong><small>Quy trình và thời gian xử lý</small></div>
+          <div class="guide-card"><span>📜</span><strong>Điều khoản &amp; quy định</strong><small>Quy định sử dụng dịch vụ demo</small></div>
+        </div>
+      </div>
+
+      <!-- ===== Kết quả mở thưởng ===== -->
+      <div class="acc-panel" data-panel="draws">
+        <div class="acc-head">
+          <div>
+            <h1>Kết quả mở thưởng</h1>
+            <p>Tra cứu kết quả các kỳ quay gần đây.</p>
+          </div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-tabs acc-tabs-scroll" role="tablist" aria-label="Sảnh kết quả mở thưởng">
+            <button class="acc-tab active" type="button" data-draw-tab="mienBac">Miền Bắc</button>
+            <button class="acc-tab" type="button" data-draw-tab="wingo">Wingo</button>
+            <button class="acc-tab" type="button" data-draw-tab="sicbo">Sicbo</button>
+            <button class="acc-tab" type="button" data-draw-tab="mienNam">Miền Nam</button>
+            <button class="acc-tab" type="button" data-draw-tab="keno">Keno</button>
+            <button class="acc-tab" type="button" data-draw-tab="mienTrung">Miền Trung</button>
+          </div>
+          <div class="acc-filters" data-filter="draws">
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>Loại hình</span>
+                <select data-filter-select="drawType">
+                  <option value="all">Toàn bộ</option>
+                  <option value="mienBac">Miền Bắc</option>
+                  <option value="wingo">Wingo</option>
+                  <option value="sicbo">Sicbo</option>
+                  <option value="mienNam">Miền Nam</option>
+                  <option value="keno">Keno</option>
+                  <option value="mienTrung">Miền Trung</option>
+                </select>
+              </label>
+              <div class="filter-field">
+                <span>Thời gian</span>
+                <div class="time-range">
+                  <input type="date" data-filter-from aria-label="Từ ngày">
+                  <span>đến</span>
+                  <input type="date" data-filter-to aria-label="Đến ngày">
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div class="range-btns">
+                <button type="button" class="range-btn active" data-range="today">Hôm nay</button>
+                <button type="button" class="range-btn" data-range="yesterday">Hôm qua</button>
+                <button type="button" class="range-btn" data-range="7d">7 ngày gần đây</button>
+                <button type="button" class="range-btn" data-range="30d">30 ngày gần đây</button>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" data-filter-action="search">Tìm kiếm</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-filter-action="reset">Đặt lại</button>
+            </div>
+          </div>
+          <div class="acc-table-wrap" id="drawsTableWrap"></div>
+          <div class="acc-empty" id="drawsEmpty" hidden></div>
+          <div class="acc-pager" id="drawsPager"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<div class="acc-modal" id="accModal" hidden>
+  <div class="acc-modal-card" role="dialog" aria-modal="true" aria-labelledby="accModalTitle">
+    <button class="acc-modal-close" type="button" id="accModalClose" aria-label="Đóng">×</button>
+    <h3 id="accModalTitle">Chi tiết</h3>
+    <div id="accModalBody"></div>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/account.js"></script>
+</body>
+</html>

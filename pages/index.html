@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuckyWin Demo — Bắn Cá &amp; Xóc Đĩa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f3c969'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%235a1408' font-family='Georgia'%3ELW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="shell">
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">LW</span>
+      <span class="brand-copy">
+        <strong>Lucky<em>Win</em></strong>
+        <small>SẢNH GAME DEMO · BẮN CÁ &amp; XÓC ĐĨA</small>
+      </span>
+    </a>
+    <div class="head-right">
+      <span class="demo-tag">🎮 Demo chơi thử</span>
+      <div class="head-account" data-auth="user" hidden>
+        <span class="avatar" data-avatar>U</span>
+        <span class="head-user">
+          <strong data-username>user</strong>
+          <small>🪙 <b data-balance>0</b>đ</small>
+        </span>
+        <button type="button" class="head-btn" id="btnRefill" title="Nạp lại 10.000.000đ demo">↻ Nạp coin</button>
+        <button type="button" class="head-btn ghost" id="btnLogout">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker">✨ SẢNH CASINO TRỰC TUYẾN DEMO</span>
+        <h1>Hai siêu phẩm <em>chơi thử</em> cho khách của bạn</h1>
+        <p>Đăng nhập bằng tài khoản demo để săn cá đại dương và thử vận may xóc đĩa. Coin demo dùng chung giữa hai game, mỗi khách có tài khoản riêng trên trình duyệt này.</p>
+        <div class="hero-tags">
+          <span>🎣 Bắn Cá Đại Dương · 26 loài cá</span>
+          <span>🥣 Xóc Đĩa · 6 cửa cược</span>
+          <span>🪙 Coin demo 10.000.000đ</span>
+        </div>
+        <div class="demo-hint" id="demoHint">
+          <strong>Tài khoản dùng thử nhanh:</strong>
+          <button type="button" id="btnQuickDemo">demo / demo123</button>
+          <em>hoặc tự đăng ký tài khoản mới bên cạnh →</em>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-guest" data-auth="guest">
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-tab="login">Đăng nhập</button>
+            <button type="button" class="auth-tab" data-tab="register">Đăng ký</button>
+          </div>
+          <form id="authForm" novalidate>
+            <label>
+              <span>Tài khoản</span>
+              <input id="authUser" name="username" type="text" autocomplete="username" placeholder="vd: demo" maxlength="16">
+            </label>
+            <label>
+              <span>Mật khẩu</span>
+              <input id="authPass" name="password" type="password" autocomplete="current-password" placeholder="Tối thiểu 4 ký tự">
+            </label>
+            <label class="confirm-field" id="confirmField" hidden>
+              <span>Nhập lại mật khẩu</span>
+              <input id="authPass2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+            </label>
+            <p class="auth-error" id="authError" role="alert"></p>
+            <button type="submit" class="primary-btn" id="authSubmit">Đăng nhập</button>
+          </form>
+          <p class="auth-note" id="authNote">Chưa có tài khoản? Chuyển sang <b>Đăng ký</b> — nhận ngay 10.000.000đ coin demo.</p>
+        </div>
+
+        <div class="auth-user" data-auth="user" hidden>
+          <span class="welcome-kicker">ĐĂNG NHẬP THÀNH CÔNG</span>
+          <h2>Xin chào, <span data-username>user</span>! 👋</h2>
+          <div class="wallet-box">
+            <small>Số dư coin demo dùng chung</small>
+            <strong><span data-balance>0</span>đ</strong>
+            <span>Chơi được cả Bắn Cá và Xóc Đĩa · không dùng tiền thật</span>
+          </div>
+          <div class="auth-user-actions">
+            <button type="button" class="ghost-btn" id="btnRefill2">↻ Nạp lại 10.000.000đ</button>
+            <button type="button" class="ghost-btn" id="btnLogout2">Đăng xuất</button>
+          </div>
+          <p class="auth-note">Chọn một game bên dưới để bắt đầu chơi thử ↓</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="games">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">🎯 CHỌN GAME ĐỂ CHƠI</span>
+          <h2>Hai game đang mở cho khách</h2>
+        </div>
+        <span class="sec-note" id="gameGateNote">Đăng nhập để vào game</span>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card banca" data-game="banca">
+          <div class="game-art" style="background-image:url('assets/banca/img/bg_5.png')">
+            <span class="game-badge">BẮN CÁ · 6 PHÒNG</span>
+            <span class="game-chip">Âm thanh sống động</span>
+          </div>
+          <div class="game-body">
+            <div class="game-title">
+              <h3>Săn Cá Đại Dương</h3>
+              <span class="game-odds">26 loài cá &amp; boss</span>
+            </div>
+            <p>Săn đàn cá quý, hạ boss khổng lồ, phóng sấm sét quét sạch bàn chơi. 4 mức bắn x1–x10, combo nhân thưởng, chơi full màn hình.</p>
+            <ul class="game-feats">
+              <li>🎣 6 phòng · cá vàng may mắn</li>
+              <li>⚡ Kỹ năng sấm sét · bắn tự động</li>
+              <li>💰 Thắng thua cộng trừ coin demo</li>
+            </ul>
+            <div class="game-actions">
+              <button type="button" class="play-btn" data-play="banca">Chơi Bắn Cá →</button>
+              <span class="game-state" data-state="banca">Cần đăng nhập</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card xocdia" data-game="xocdia">
+          <div class="game-art xocdia-art">
+            <span class="game-badge">XÓC ĐĨA · 6 CỬA</span>
+            <span class="game-chip">Chẵn · Lẻ · Tài · Xỉu</span>
+            <div class="xd-mini" aria-hidden="true">
+              <span class="xd-bowl"></span>
+              <i class="xd-coin r"></i>
+              <i class="xd-coin w"></i>
+              <i class="xd-coin r"></i>
+              <i class="xd-coin w"></i>
+            </div>
+          </div>
+          <div class="game-body">
+            <div class="game-title">
+              <h3>Xóc Đĩa Đình Đám</h3>
+              <span class="game-odds">Chẵn/Lẻ · Tài/Xỉu</span>
+            </div>
+            <p>Bát đĩa 4 đồng xu đỏ–trắng, xóc đĩa căng thẳng, mở bát lật xu và nổ confetti. Cược Chẵn, Lẻ, Tài, Xỉu, Tứ Đỏ, Tứ Trắng — trả thưởng tới ×12.</p>
+            <ul class="game-feats">
+              <li>🥣 Hiệu ứng xóc bát · lật đồng xu</li>
+              <li>🎯 6 cửa cược · chip 1K–500K</li>
+              <li>📜 Lịch sử kết quả · luật chơi rõ ràng</li>
+            </ul>
+            <div class="game-actions">
+              <button type="button" class="play-btn" data-play="xocdia">Chơi Xóc Đĩa →</button>
+              <span class="game-state" data-state="xocdia">Cần đăng nhập</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>⚠️ Bản demo giải trí: toàn bộ coin, tài khoản và phần thưởng là dữ liệu mô phỏng, không sử dụng tiền thật.</span>
+    <span>·</span>
+    <span>Tài khoản &amp; số dư demo lưu cục bộ trên trình duyệt của khách.</span>
+  </footer>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+<script src="shared/lw-static.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>

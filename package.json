@@ -1,0 +1,15 @@
+{
+  "name": "luckywin-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LuckyWin - Trang chủ + game Tài Xỉu 3D (demo chơi một mình)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "build:pages": "node scripts/build-pages.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

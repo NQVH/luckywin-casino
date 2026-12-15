@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị — LuckyWin Demo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="page-admin">
+
+<header class="admin-header">
+  <div class="container admin-header-inner">
+    <div class="ah-left">
+      <a class="brand brand-sm" href="/" aria-label="LuckyWin">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="adminGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#adminGrad)"/>
+          <circle cx="16" cy="16" r="3.4" fill="#fff"/>
+          <circle cx="32" cy="16" r="3.4" fill="#fde68a"/>
+          <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+          <circle cx="16" cy="32" r="3.4" fill="#fde68a"/>
+          <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+        </svg>
+        <span class="brand-text">Lucky<em>Win</em></span>
+      </a>
+      <span class="ah-divider"></span>
+      <span class="ah-title">🛠️ Trang quản trị</span>
+    </div>
+    <div class="ah-right">
+      <a class="btn btn-ghost btn-sm" href="/">← Trang chủ</a>
+      <a class="btn btn-ghost btn-sm" href="/game">🎲 Vào game</a>
+      <div class="auth-guest" data-auth="guest">
+        <button class="btn btn-primary btn-sm" type="button" data-open-auth="login">Đăng nhập</button>
+      </div>
+      <div class="auth-user" data-auth="user" hidden>
+        <div class="wallet-pill" title="Số dư admin">
+          <span class="wallet-coin">🪙</span><span data-balance>0</span><span class="unit">đ</span>
+        </div>
+        <div class="user-box">
+          <button class="user-menu-toggle" type="button" aria-haspopup="true">
+            <span class="avatar" data-avatar>A</span>
+            <span class="user-meta">
+              <strong data-username>admin</strong>
+              <small>Quản trị viên</small>
+            </span>
+            <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="user-dropdown">
+            <a href="/">🏠 Trang chủ</a>
+            <a href="/account">👤 Trung tâm tài khoản</a>
+            <a href="/game">🎲 Chơi LuckyWin</a>
+            <div class="divider"></div>
+            <button type="button" class="danger" data-logout>⎋ Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="admin-gate" id="adminGate" hidden>
+  <div class="gate-card">
+    <div class="gate-icon">🔐</div>
+    <h2 id="gateTitle">Trang quản trị</h2>
+    <p id="gateText">Đăng nhập bằng tài khoản admin để quản lý người chơi, điều chỉnh số dư và theo dõi lịch sử phiên cược.</p>
+    <div class="gate-actions" id="gateActions">
+      <button class="btn btn-primary" type="button" data-open-auth="login">Đăng nhập admin</button>
+      <a class="btn btn-ghost" href="/">Về trang chủ</a>
+    </div>
+    <div class="demo-creds">Tài khoản admin mặc định: <code>admin</code> / <code>admin123</code></div>
+  </div>
+</div>
+
+<main class="admin-main container" id="adminMain" hidden>
+  <div class="admin-hero">
+    <div>
+      <h1>Tổng quan hệ thống</h1>
+      <p>Cập nhật lúc <span id="overviewTime">—</span> · Dữ liệu demo lưu cục bộ trên máy của bạn.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" type="button" id="refreshAdmin">↻ Làm mới</button>
+  </div>
+
+  <section class="stat-grid" id="statGrid"></section>
+
+  <section class="panel admin-panel">
+    <div class="panel-head">
+      <h3>👥 Người dùng &amp; số dư</h3>
+      <span class="admin-note">Nhập số tiền rồi chọn “Cộng” hoặc “Đặt”</span>
+    </div>
+    <div class="table-scroll">
+      <table class="admin-table users-table">
+        <thead>
+          <tr>
+            <th>Người dùng</th>
+            <th>Số dư hiện tại</th>
+            <th>Ngày tạo</th>
+            <th>Điều chỉnh số dư</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="admin-two-col">
+    <section class="panel admin-panel">
+      <div class="panel-head">
+        <h3>🎲 Phiên cược gần đây</h3>
+        <span class="admin-note">30 phiên mới nhất</span>
+      </div>
+      <div class="table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Phiên</th>
+              <th>Thời gian</th>
+              <th>Xúc xắc</th>
+              <th>Tổng</th>
+              <th>Cửa</th>
+              <th>Số cược</th>
+              <th>Tổng cược</th>
+              <th>Trả thưởng</th>
+            </tr>
+          </thead>
+          <tbody id="roundsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel admin-panel">
+      <div class="panel-head">
+        <h3>🧾 Giao dịch gần đây</h3>
+        <span class="admin-note">60 giao dịch mới nhất</span>
+      </div>
+      <div class="table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Người dùng</th>
+              <th>Loại</th>
+              <th>Số tiền</th>
+              <th>Số dư sau</th>
+              <th>Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

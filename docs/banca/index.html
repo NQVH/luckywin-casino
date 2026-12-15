@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bắn Cá Casino — LuckyWin (demo)</title>
+  <meta name="description" content="Bắn cá casino LuckyWin: 26 loài cá và boss từ bộ asset Bắn Cá, 6 phòng săn cá, kỹ năng sấm sét, đồng bộ coin demo với ví tài khoản.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/banca.css">
+</head>
+<body class="page-banca">
+
+<div class="bca-loading" id="bcaLoading">
+  <div class="bca-loading-bg" aria-hidden="true"></div>
+  <div class="bca-loading-card">
+    <span class="bca-loading-kicker">🎣 LUCKYWIN CASINO</span>
+    <h1>BẮN CÁ</h1>
+    <p id="bcaLoadText">Đang tải kho game...</p>
+    <div class="bca-loading-bar"><span id="bcaLoadBar"></span></div>
+    <small>Hình ảnh · hoạt ảnh · âm thanh</small>
+  </div>
+</div>
+
+<div class="bca-lobby" id="bcaLobby" hidden>
+  <header class="bca-lobby-top">
+    <a class="bca-logo" href="../index.html" aria-label="LuckyWin - Trang chủ">
+      <span class="bca-logo-mark">🎣</span>
+      <span><strong>Lucky<em>Win</em></strong><small>BẮN CÁ CASINO</small></span>
+    </a>
+    <div class="bca-lobby-user">
+      <div class="auth-guest bca-guest" data-auth="guest">
+        <button type="button" class="bca-btn bca-btn-login" data-open-auth="login">Đăng nhập</button>
+        <button type="button" class="bca-btn bca-btn-reg" data-open-auth="register">Đăng ký</button>
+      </div>
+      <div class="auth-user bca-user-box" data-auth="user" hidden>
+        <span class="bca-avatar" data-avatar>U</span>
+        <div class="bca-user-meta">
+          <strong data-username>user</strong>
+          <small>Tài khoản demo</small>
+        </div>
+        <span class="bca-balance-pill">🪙 <b data-balance>0</b></span>
+        <button type="button" class="bca-btn bca-btn-ghost" data-logout>Đăng xuất</button>
+      </div>
+      <a class="bca-btn bca-btn-ghost" href="../index.html">← Trang chủ</a>
+    </div>
+  </header>
+
+  <section class="bca-hero">
+    <div class="bca-hero-copy">
+      <span class="bca-kicker">SẢNH BẮN CÁ LUCKYWIN</span>
+      <h1>SĂN CÁ <em>ĐẠI DƯƠNG</em></h1>
+      <p>Chọn phòng, ngắm bắn và săn những đàn cá quý. Đăng nhập để chơi bằng <b>coin demo</b> trong ví LuckyWin; khách chơi thử miễn phí 10.000 xu.</p>
+      <div class="bca-hero-tags">
+        <span>🐟 26 loài cá &amp; boss</span>
+        <span>⚡ Kỹ năng sấm sét</span>
+        <span>🪙 Đồng bộ số dư demo</span>
+      </div>
+      <div class="bca-wallet-note" id="bcaWalletNote">Khách: chơi thử 10.000 xu</div>
+    </div>
+    <div class="bca-hero-art">
+      <img src="../assets/banca/img/bg_5.png" alt="Bắn cá đại dương LuckyWin">
+      <button class="bca-hero-play" id="bcaQuickPlay" type="button" aria-label="Chơi ngay phòng Rạn San Hô">
+        <img src="../assets/banca/img/btn_play.png" alt="">
+        <span>CHƠI NGAY</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="bca-rooms">
+    <div class="bca-sec-head">
+      <h2>Chọn phòng bắn cá</h2>
+      <span>6 phòng · Mức bắn 100 – 1.000 coin/phát</span>
+    </div>
+    <div class="bca-room-grid" id="bcaRoomGrid"></div>
+  </section>
+
+  <footer class="bca-lobby-foot">Coin &amp; phần thưởng mang tính demo giải trí · Không sử dụng tiền thật</footer>
+</div>
+
+<div class="bca-game" id="bcaGame" hidden>
+  <div class="bca-stage" id="bcaStage">
+    <canvas id="bcaCanvas" width="1280" height="720" aria-label="Game bắn cá LuckyWin"></canvas>
+  </div>
+  <div class="bca-hud">
+    <div class="bca-hud-top">
+      <div class="bca-hud-left">
+        <button type="button" class="bca-hud-btn" id="bcaExit" title="Thoát ra phòng">← Phòng</button>
+        <div class="bca-room-tag">
+          <strong id="bcaRoomName">Rạn San Hô</strong>
+          <small id="bcaRoomSub">Cá nhỏ · Dễ săn</small>
+        </div>
+      </div>
+      <div class="bca-hud-stats">
+        <span class="bca-stat bca-stat-coin">🪙 <b id="bcaCoins">0</b><em id="bcaWalletTag">Ví demo</em></span>
+        <span class="bca-stat">🐟 <b id="bcaCaught">0</b></span>
+        <span class="bca-stat" id="bcaComboWrap">🔥 Combo <b id="bcaCombo">x1</b></span>
+      </div>
+      <div class="bca-hud-right">
+        <button type="button" class="bca-hud-btn" id="bcaAuto" aria-pressed="false">🤖 Tự động</button>
+        <button type="button" class="bca-hud-btn" id="bcaFullscreen" aria-pressed="false" title="Toàn màn hình (F)"><span class="bca-fs-ico" aria-hidden="true">⛶</span><span class="bca-fs-label">Toàn màn hình</span></button>
+        <button type="button" class="bca-hud-btn" id="bcaSound" aria-pressed="true" aria-label="Bật/tắt âm thanh">🔊</button>
+      </div>
+    </div>
+
+    <div class="bca-hud-bottom">
+      <div class="bca-player-dock">
+        <span class="bca-dock-avatar" id="bcaAvatar">K</span>
+        <div class="bca-dock-info">
+          <strong id="bcaUsername">Khách</strong>
+          <small><span id="bcaDockBalance">0</span> coin · <span id="bcaDockWallet">Chơi thử</span></small>
+        </div>
+      </div>
+      <div class="bca-bet-bar">
+        <span class="bca-bet-title">Mức bắn</span>
+        <div class="bca-bet-btns" id="bcaBets">
+          <button type="button" class="bca-bet-btn active" data-bet="0"><b>x1</b><small>100</small></button>
+          <button type="button" class="bca-bet-btn" data-bet="1"><b>x3</b><small>300</small></button>
+          <button type="button" class="bca-bet-btn" data-bet="2"><b>x5</b><small>500</small></button>
+          <button type="button" class="bca-bet-btn" data-bet="3"><b>x10</b><small>1.000</small></button>
+        </div>
+      </div>
+      <div class="bca-skill-wrap">
+        <button type="button" class="bca-skill-btn" id="bcaSkillBtn" title="Kỹ năng sấm sét (Space)">
+          <img src="../assets/banca/img/sk_3.png" alt="">
+          <span>Sấm sét</span>
+          <b id="bcaSkillPct">0%</b>
+          <i id="bcaSkillFill"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="bca-hint" id="bcaHint">Giữ chuột để bắn · Di chuyển để ngắm · Space kỹ năng · 1-4 đổi mức bắn · F toàn màn hình</div>
+
+    <div class="bca-refill" id="bcaRefill" hidden>
+      <div class="bca-refill-card">
+        <strong id="bcaRefillTitle">Hết xu demo!</strong>
+        <span id="bcaRefillText">Bạn đã bắn hết 10.000 xu demo.</span>
+        <button type="button" id="bcaRefillBtn">Chơi lại · Nhận 10.000 xu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/lw-static.js"></script>
+<script src="./banca.js"></script>
+</body>
+</html>

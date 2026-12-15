@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xóc Đĩa LuckyWin — Bản xem thử</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f3c969'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235a1408' font-family='Georgia'%3E%E7%99%BC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgFx" aria-hidden="true"></canvas>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>發</span></div>
+      <div class="brand-text">
+        <h1>XÓC ĐĨA <em>LUCKYWIN</em></h1>
+        <p>Sảnh đình đám · Bàn VIP 01 · Bản xem thử</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ghost-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Cổng game</a>
+      <span class="ghost-btn" style="cursor:default;display:inline-flex;align-items:center;gap:5px" title="Tài khoản demo"><span data-username>Khách</span> · <b data-balance>0</b>đ</span>
+      <button type="button" class="ghost-btn" id="btnRules">📜 Luật chơi</button>
+      <button type="button" class="ghost-btn" id="btnSound" aria-pressed="true" aria-label="Bật/tắt âm thanh">🔊</button>
+      <div class="balance-card">
+        <div class="balance-info">
+          <small>Số dư demo</small>
+          <strong id="balanceText">10.000.000đ</strong>
+        </div>
+        <button type="button" id="btnRefill" title="Nạp lại 10.000.000đ demo">↻ Nạp lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="table-panel">
+      <div class="round-strip">
+        <span class="round-tag">PHIÊN <b id="roundNo">#1280</b></span>
+        <span class="phase-pill" id="phasePill">ĐANG NHẬN CƯỢC</span>
+        <button type="button" class="shake-now" id="btnShakeNow">Xóc ngay ▶</button>
+        <div class="timer" id="timerRing" style="--p:100">
+          <b id="timerText">15</b>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="tableWrap">
+        <div class="table-glow" aria-hidden="true"></div>
+        <div class="table-felt" id="tableFelt">
+          <div class="felt-pattern" aria-hidden="true"></div>
+          <div class="plate" id="plate">
+            <div class="plate-ring" aria-hidden="true"></div>
+            <div class="coins" id="coins"></div>
+          </div>
+          <div class="bowl" id="bowl" aria-hidden="true">
+            <span class="bowl-glyph">發</span>
+            <span class="bowl-shine"></span>
+            <span class="bowl-knob"></span>
+          </div>
+          <div class="result-banner" id="resultBanner" hidden>
+            <small>KẾT QUẢ PHIÊN <b id="bannerRound">#1280</b></small>
+            <strong id="resultLabel">CHẴN</strong>
+            <span id="resultDetail">2 ĐỎ · 2 TRẮNG</span>
+            <em id="resultWin"></em>
+          </div>
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+        </div>
+        <div class="table-caption">
+          <span><i class="dot red"></i> Đỏ</span>
+          <span><i class="dot white"></i> Trắng</span>
+          <span class="caption-note">4 đồng xu · Chẵn / Lẻ · Tài / Xỉu</span>
+        </div>
+      </div>
+
+      <div class="history-bar">
+        <div class="history-head">
+          <span>Lịch sử kết quả</span>
+          <em id="historyStats">Chẵn 0 · Lẻ 0</em>
+        </div>
+        <div class="history-list" id="historyList">
+          <span class="history-empty">Chưa có phiên nào — đặt cược và xóc thử nhé!</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="bet-panel" id="betPanel">
+      <div class="panel-head">
+        <h2>Đặt cửa</h2>
+        <span class="chip-selected">Chip: <b id="chipLabel">10K</b></span>
+      </div>
+
+      <div class="bet-grid" id="betGrid">
+        <button type="button" class="bet-box chan" data-bet="chan">
+          <span class="bet-icon">☯</span>
+          <strong>CHẴN</strong>
+          <small>0 · 2 · 4 đỏ · ×1.95</small>
+          <em class="bet-amt" data-amt="chan"></em>
+        </button>
+        <button type="button" class="bet-box le" data-bet="le">
+          <span class="bet-icon">☯</span>
+          <strong>LẺ</strong>
+          <small>1 · 3 đỏ · ×1.95</small>
+          <em class="bet-amt" data-amt="le"></em>
+        </button>
+        <button type="button" class="bet-box tai" data-bet="tai">
+          <span class="bet-icon">🔥</span>
+          <strong>TÀI</strong>
+          <small>3 · 4 đỏ · ×2.6</small>
+          <em class="bet-amt" data-amt="tai"></em>
+        </button>
+        <button type="button" class="bet-box xiu" data-bet="xiu">
+          <span class="bet-icon">❄</span>
+          <strong>XỈU</strong>
+          <small>0 · 1 đỏ · ×2.6</small>
+          <em class="bet-amt" data-amt="xiu"></em>
+        </button>
+        <button type="button" class="bet-box tured" data-bet="tured">
+          <span class="bet-icon">🀄</span>
+          <strong>TỨ ĐỎ</strong>
+          <small>4 đỏ · ×12</small>
+          <em class="bet-amt" data-amt="tured"></em>
+        </button>
+        <button type="button" class="bet-box tutrang" data-bet="tutrang">
+          <span class="bet-icon">🀄</span>
+          <strong>TỨ TRẮNG</strong>
+          <small>0 đỏ · ×12</small>
+          <em class="bet-amt" data-amt="tutrang"></em>
+        </button>
+      </div>
+
+      <div class="chips-row" id="chipsRow" role="group" aria-label="Chọn mệnh giá chip">
+        <button type="button" class="chip c1" data-value="1000">1K</button>
+        <button type="button" class="chip c5" data-value="5000">5K</button>
+        <button type="button" class="chip c10 active" data-value="10000">10K</button>
+        <button type="button" class="chip c50" data-value="50000">50K</button>
+        <button type="button" class="chip c100" data-value="100000">100K</button>
+        <button type="button" class="chip c500" data-value="500000">500K</button>
+      </div>
+
+      <div class="bet-summary">
+        <div>
+          <small>Tổng cược</small>
+          <strong id="totalBet">0đ</strong>
+        </div>
+        <div>
+          <small>Thắng cao nhất</small>
+          <strong id="maxWin">0đ</strong>
+        </div>
+      </div>
+
+      <div class="bet-actions">
+        <button type="button" class="action-btn" id="btnUndo">↶ Hoàn tác</button>
+        <button type="button" class="action-btn" id="btnClear">✕ Xóa hết</button>
+      </div>
+
+      <p class="bet-hint" id="betHint">Chọn chip rồi bấm vào cửa để đặt cược. Cược tự chốt khi hết giờ.</p>
+    </aside>
+  </main>
+
+  <footer class="foot-note">
+    <span>Bản xem thử giao diện Xóc Đĩa · Toàn bộ coin là tiền ảo demo, không sử dụng tiền thật.</span>
+    <span class="foot-sep">·</span>
+    <span>Nhiều cửa trúng cùng lúc đều được trả thưởng.</span>
+  </footer>
+</div>
+
+<div class="modal" id="rulesModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <button type="button" class="modal-close" id="btnCloseRules" aria-label="Đóng">✕</button>
+    <h2 id="rulesTitle">Luật chơi Xóc Đĩa</h2>
+    <p>Mỗi phiên xóc <b>4 đồng xu</b> (mặt Đỏ / Trắng). Kết quả tính theo số đồng xu ngửa mặt Đỏ. Thắng nhận <b>tiền cược × hệ số</b> (đã gồm vốn).</p>
+    <div class="rules-table">
+      <div class="rules-row rules-head"><span>Cửa</span><span>Kết quả</span><span>Hệ số</span></div>
+      <div class="rules-row"><span><b>CHẴN</b></span><span>0 · 2 · 4 đỏ</span><span>×1.95</span></div>
+      <div class="rules-row"><span><b>LẺ</b></span><span>1 · 3 đỏ</span><span>×1.95</span></div>
+      <div class="rules-row"><span><b>TÀI</b></span><span>3 · 4 đỏ</span><span>×2.6</span></div>
+      <div class="rules-row"><span><b>XỈU</b></span><span>0 · 1 đỏ</span><span>×2.6</span></div>
+      <div class="rules-row"><span><b>TỨ ĐỎ</b></span><span>4 đỏ</span><span>×12</span></div>
+      <div class="rules-row"><span><b>TỨ TRẮNG</b></span><span>0 đỏ</span><span>×12</span></div>
+    </div>
+    <p class="rules-note">Ví dụ: kết quả <b>4 đỏ</b> trúng cả <b>CHẴN</b>, <b>TÀI</b> và <b>TỨ ĐỎ</b>. Kết quả <b>2 đỏ 2 trắng</b> chỉ trúng <b>CHẴN</b>.</p>
+    <button type="button" class="modal-ok" id="btnOkRules">Đã hiểu</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../shared/lw-static.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
