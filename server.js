@@ -732,6 +732,8 @@ function createApp(options = {}) {
       case 'refund': return { kind: 'Hoàn cược', method: 'Ví LuckyWin' };
       case 'fish_bet': return { kind: 'Bắn cá', method: 'Ví LuckyWin' };
       case 'fish_win': return { kind: 'Thắng bắn cá', method: 'Ví LuckyWin' };
+      case 'xocdia_bet': return { kind: 'Xóc đĩa', method: 'Ví LuckyWin' };
+      case 'xocdia_win': return { kind: 'Thắng xóc đĩa', method: 'Ví LuckyWin' };
       case 'transfer_out': return { kind: 'Chuyển vào hũ', method: 'Hũ tích lũy' };
       case 'transfer_in': return { kind: 'Chuyển ra hũ', method: 'Ví LuckyWin' };
       default: return { kind: 'Khác', method: 'Hệ thống' };
@@ -956,9 +958,12 @@ function createApp(options = {}) {
     sendJson(res, 200, { user: publicUser(user), wallet: user.wallet || 0 });
   }
 
-  async function handleFishSync(req, res) {
+  async function handleWalletSync(req, res, game = 'fish') {
     const auth = getAuth(req);
-    if (!auth) return sendJson(res, 401, { error: 'Vui lòng đăng nhập để chơi bắn cá bằng số dư demo.' });
+    const labels = game === 'xocdia'
+      ? { login: 'Vui lòng đăng nhập để chơi xóc đĩa bằng số dư demo.', winType: 'xocdia_win', betType: 'xocdia_bet', winNote: 'Thắng xóc đĩa demo', betNote: 'Xóc đĩa demo' }
+      : { login: 'Vui lòng đăng nhập để chơi bắn cá bằng số dư demo.', winType: 'fish_win', betType: 'fish_bet', winNote: 'Thắng bắn cá demo', betNote: 'Bắn cá demo' };
+    if (!auth) return sendJson(res, 401, { error: labels.login });
     const body = await readJson(req);
     const raw = Number(body.delta);
     if (!Number.isFinite(raw)) return sendJson(res, 400, { error: 'Dữ liệu đồng bộ không hợp lệ.' });
@@ -970,8 +975,8 @@ function createApp(options = {}) {
     if (delta < 0) applied = -Math.min(-delta, user.balance);
     if (applied !== 0) {
       user.balance += applied;
-      const type = applied > 0 ? 'fish_win' : 'fish_bet';
-      const note = applied > 0 ? 'Thắng bắn cá demo' : 'Bắn cá demo';
+      const type = applied > 0 ? labels.winType : labels.betType;
+      const note = applied > 0 ? labels.winNote : labels.betNote;
       const last = db.transactions[db.transactions.length - 1];
       if (last && last.userId === user.id && last.type === type && now - last.createdAt < 120000) {
         last.amount += applied;
@@ -994,6 +999,8 @@ function createApp(options = {}) {
     }
     sendJson(res, 200, { balance: user.balance, applied });
   }
+  const handleFishSync = (req, res) => handleWalletSync(req, res, 'fish');
+  const handleXocdiaSync = (req, res) => handleWalletSync(req, res, 'xocdia');
 
   function requireAdmin(req, res) {
     const auth = getAuth(req);
@@ -1089,6 +1096,7 @@ function createApp(options = {}) {
     if (method === 'POST' && pathname === '/api/auth/login') return handleLogin(req, res);
     if (method === 'POST' && pathname === '/api/auth/logout') return handleLogout(req, res);
     if (method === 'POST' && pathname === '/api/fish/sync') return handleFishSync(req, res);
+    if (method === 'POST' && pathname === '/api/xocdia/sync') return handleXocdiaSync(req, res);
     if (method === 'GET' && pathname === '/api/me') return handleMe(req, res);
     if (method === 'GET' && pathname === '/api/game/state') return handleGameState(req, res);
     if (method === 'POST' && pathname === '/api/game/bet') return handleBet(req, res);
@@ -1109,6 +1117,7 @@ function createApp(options = {}) {
     else if (rel === '/game' || rel === '/game/') rel = '/game.html';
     else if (rel === '/md5' || rel === '/md5/' || rel === '/game/md5' || rel === '/game/md5/') rel = '/md5.html';
     else if (rel === '/banca' || rel === '/banca/' || rel === '/game/banca' || rel === '/game/banca/') rel = '/banca.html';
+    else if (rel === '/xocdia' || rel === '/xocdia/') rel = '/xocdia.html';
     else if (rel === '/admin' || rel === '/admin/') rel = '/admin.html';
     else if (rel === '/account' || rel === '/account/') rel = '/account.html';
 

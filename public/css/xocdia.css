@@ -1095,3 +1095,16 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Main site header auth ---------- */
+[hidden] { display: none !important; }
+.xd-link { text-decoration: none; display: inline-flex; align-items: center; }
+.xd-auth { display: inline-flex; align-items: center; gap: 6px; }
+.xd-user-pill { cursor: default; display: inline-flex; align-items: center; gap: 5px; }
+.xd-user-pill b { color: #ffe27a; }
+.xd-reg { border-color: rgba(243, 201, 105, 0.55); background: linear-gradient(180deg, rgba(243, 201, 105, 0.22), rgba(120, 70, 12, 0.35)); }
+@media (max-width: 620px) {
+  .xd-link { padding: 0 8px; }
+  .xd-auth .ghost-btn { padding: 0 8px; }
+  .xd-user-pill { font-size: 10px; }
+}

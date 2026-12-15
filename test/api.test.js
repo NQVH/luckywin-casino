@@ -479,6 +479,11 @@ test('serves homepage, game page, admin page, account page and standalone Bắn 
   assert.ok(bancaAtlas.data.fish1 && Object.keys(bancaAtlas.data.fish1.groups).length >= 20);
   assert.ok(bancaAtlas.data.fish2 && bancaAtlas.data.fish2.groups && bancaAtlas.data.bullet.groups);
 
+  const xocdia = await request(base, 'GET', '/xocdia');
+  assert.equal(xocdia.status, 200);
+  assert.match(xocdia.data, /bcaCanvas|balanceText/);
+  assert.match(xocdia.data, /xocdia\.js/);
+
   const missing = await request(base, 'GET', '/khong-ton-tai');
   assert.equal(missing.status, 404);
 
@@ -566,4 +571,30 @@ test('fish demo game syncs coin balance with the account wallet', async (t) => {
   const fishTx = overview.data.transactions.filter((tx) => tx.type === 'fish_bet' || tx.type === 'fish_win');
   assert.ok(fishTx.length >= 2);
   assert.ok(fishTx.some((tx) => tx.method === 'Ví LuckyWin'));
+});
+
+test('xocdia game syncs coin balance with the account wallet', async (t) => {
+  const { app, base } = await startApp();
+  t.after(() => app.close());
+
+  const unauth = await request(base, 'POST', '/api/xocdia/sync', { body: { delta: -1000 } });
+  assert.equal(unauth.status, 401);
+
+  const { cookie } = await login(base, 'admin', 'admin123');
+  const me = await request(base, 'GET', '/api/me', { cookie });
+  const startBalance = me.data.user.balance;
+
+  const lose = await request(base, 'POST', '/api/xocdia/sync', { cookie, body: { delta: -50000 } });
+  assert.equal(lose.status, 200);
+  assert.equal(lose.data.balance, startBalance - 50000);
+
+  const win = await request(base, 'POST', '/api/xocdia/sync', { cookie, body: { delta: 120000 } });
+  assert.equal(win.status, 200);
+  assert.equal(win.data.balance, startBalance + 70000);
+  assert.equal(win.data.applied, 120000);
+
+  const overview = await request(base, 'GET', '/api/account/overview', { cookie });
+  const tx = overview.data.transactions.filter((t) => t.type === 'xocdia_bet' || t.type === 'xocdia_win');
+  assert.ok(tx.length >= 2);
+  assert.ok(tx.every((t) => t.method === 'Ví LuckyWin'));
 });

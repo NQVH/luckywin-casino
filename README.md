@@ -15,13 +15,13 @@ Website sảnh game **LuckyWin** tự dựng (Node.js thuần, không cần cài
 
 ## Bản demo trực tuyến (GitHub Pages)
 
-Bản tĩnh trong `docs/` được deploy tại **https://nqvh.github.io/luckywin-casino/** gồm:
+Bản tĩnh của **toàn bộ trang chủ LuckyWin** được deploy tại **https://nqvh.github.io/** (repo `NQVH.github.io`), giữ nguyên giao diện trang chủ như khi chạy `http://localhost:3000/`:
 
-- **Cổng đăng nhập demo**: khách tự đăng ký tài khoản hoặc dùng nhanh `demo / demo123` (10.000.000đ coin demo); tài khoản và số dư lưu cục bộ trên trình duyệt khách (localStorage), dùng chung giữa hai game.
-- **Bắn Cá Đại Dương** (`banca/`): nguyên bộ asset Bắn Cá, 6 phòng, kỹ năng sấm sét, full màn hình, đồng bộ coin demo với ví tài khoản.
-- **Xóc Đĩa** (`xocdia/`): bát đĩa 4 đồng xu, 6 cửa cược, hiệu ứng xóc/mở bát/lật xu, lịch sử kết quả, cũng dùng chung ví coin demo.
+- Người dùng vào là thấy **trang chủ LuckyWin** đầy đủ (hero, game nổi bật, sảnh Bắn cá, casino, footer, menu...) và bấm **Đăng nhập / Đăng ký** trên header để mở modal tài khoản như bản chạy server.
+- Sau khi đăng nhập, chọn **BẮN CÁ** hoặc **XÓC ĐĨA** trên trang chủ để chơi; coin demo dùng chung giữa hai game và được cộng/trừ vào số dư tài khoản.
+- Tài khoản demo mẫu: `admin / admin123` (9.999.999đ) hoặc `demo / demo123` (10.000.000đ); khách đăng ký mới nhận 100.000đ coin demo. Trên GitHub Pages (web tĩnh) tài khoản & số dư lưu trong localStorage của từng trình duyệt khách.
 
-Build lại bản tĩnh bằng `npm run build:pages` (nguồn: `pages/`, `public/`, `preview-xocdia/` → xuất ra `docs/`). Bản chạy server Node đầy đủ vẫn dùng tài khoản lưu trong `data/db.json` như mô tả bên dưới.
+Build lại bản tĩnh bằng `npm run build:site` (nguồn `public/` + shim `pages/shared/lw-site-backend.js` → xuất ra `site-root/`, sau đó push lên repo `NQVH.github.io`). Bản chạy server Node đầy đủ vẫn dùng tài khoản lưu trong `data/db.json` như mô tả bên dưới.
 
 ## Chạy nhanh
 

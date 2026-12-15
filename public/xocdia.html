@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xóc Đĩa LuckyWin — Bản xem thử</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f3c969'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%235a1408' font-family='Georgia'%3E%E7%99%BC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<title>Xóc Đĩa LuckyWin — Chơi thử</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/xocdia.css">
 </head>
 <body>
 <canvas id="bgFx" aria-hidden="true"></canvas>
@@ -16,12 +17,19 @@
       <div class="brand-mark" aria-hidden="true"><span>發</span></div>
       <div class="brand-text">
         <h1>XÓC ĐĨA <em>LUCKYWIN</em></h1>
-        <p>Sảnh đình đám · Bàn VIP 01 · Bản xem thử</p>
+        <p>Sảnh đình đám · Bàn VIP 01</p>
       </div>
     </div>
     <div class="top-actions">
-      <a class="ghost-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center">← Cổng game</a>
-      <span class="ghost-btn" style="cursor:default;display:inline-flex;align-items:center;gap:5px" title="Tài khoản demo"><span data-username>Khách</span> · <b data-balance>0</b>đ</span>
+      <a class="ghost-btn xd-link" href="/">← Trang chủ</a>
+      <div class="auth-guest xd-auth" data-auth="guest">
+        <button type="button" class="ghost-btn" data-open-auth="login">Đăng nhập</button>
+        <button type="button" class="ghost-btn xd-reg" data-open-auth="register">Đăng ký</button>
+      </div>
+      <div class="auth-user xd-auth" data-auth="user" hidden>
+        <span class="ghost-btn xd-user-pill" title="Tài khoản demo"><span data-username>user</span> · <b data-balance>0</b>đ</span>
+        <button type="button" class="ghost-btn" data-logout>Đăng xuất</button>
+      </div>
       <button type="button" class="ghost-btn" id="btnRules">📜 Luật chơi</button>
       <button type="button" class="ghost-btn" id="btnSound" aria-pressed="true" aria-label="Bật/tắt âm thanh">🔊</button>
       <div class="balance-card">
@@ -159,7 +167,7 @@
   </main>
 
   <footer class="foot-note">
-    <span>Bản xem thử giao diện Xóc Đĩa · Toàn bộ coin là tiền ảo demo, không sử dụng tiền thật.</span>
+    <span>Xóc Đĩa LuckyWin · Toàn bộ coin là tiền ảo demo, không sử dụng tiền thật.</span>
     <span class="foot-sep">·</span>
     <span>Nhiều cửa trúng cùng lúc đều được trả thưởng.</span>
   </footer>
@@ -186,7 +194,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../shared/lw-static.js"></script>
-<script src="game.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/xocdia.js"></script>
 </body>
 </html>

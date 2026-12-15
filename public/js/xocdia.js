@@ -37,14 +37,15 @@
     return String(n);
   };
 
-  function sharedUser() {
-    try {
-      return (window.LWLocal && typeof window.LWLocal.getUser === 'function' && window.LWLocal.getUser()) || null;
-    } catch (_) { return null; }
-  }
-  function loadBalance() {
-    const shared = sharedUser();
-    if (shared) return Math.max(0, Math.round(Number(shared.balance) || 0));
+  const lwUser = () => (window.LW && window.LW.user) || null;
+  let walletMode = false;
+  let syncedBalance = 0;
+  let pendingDelta = 0;
+  let syncTimer = 0;
+  let syncSending = false;
+  let syncedBusyWait = 0;
+
+  function loadGuestBalance() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw != null) {
@@ -54,12 +55,74 @@
     } catch (_) { /* ignore */ }
     return START_BALANCE;
   }
+  function saveGuestBalance() {
+    try { localStorage.setItem(STORAGE_KEY, String(balance)); } catch (_) { /* ignore */ }
+  }
+  function scheduleWalletSync() {
+    if (!walletMode || syncTimer) return;
+    syncTimer = window.setTimeout(() => {
+      syncTimer = 0;
+      flushWalletSync(false);
+    }, 850);
+  }
+  async function flushWalletSync(keepalive) {
+    if (!walletMode || !lwUser()) return;
+    if (syncSending) {
+      if (keepalive) {
+        for (let i = 0; i < 8 && syncSending; i++) {
+          await new Promise((r) => setTimeout(r, 60));
+        }
+      } else {
+        scheduleWalletSync();
+        return;
+      }
+    }
+    const delta = Math.round(pendingDelta);
+    if (!delta) return;
+    pendingDelta -= delta;
+    syncSending = true;
+    try {
+      const res = await fetch('/api/xocdia/sync', {
+        method: 'POST',
+        credentials: 'same-origin',
+        keepalive: !!keepalive,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ delta: delta })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'sync failed');
+      const applied = Number(data.applied != null ? data.applied : delta);
+      if (applied !== delta) {
+        balance = Math.max(0, balance + (applied - delta));
+        syncedBalance = balance;
+        updateBalance();
+        renderBets();
+      } else {
+        syncedBalance = balance;
+      }
+      if (data.balance != null && window.LW && window.LW.applyUser) {
+        const cur = lwUser();
+        if (cur) window.LW.applyUser(Object.assign({}, cur, { balance: data.balance }));
+      }
+    } catch (_) {
+      pendingDelta += delta;
+      if (!keepalive) scheduleWalletSync();
+    } finally {
+      syncSending = false;
+      if (pendingDelta && !keepalive) scheduleWalletSync();
+    }
+  }
   function saveBalance() {
-    if (sharedUser() && window.LWLocal && typeof window.LWLocal.setBalance === 'function') {
-      window.LWLocal.setBalance(balance);
+    if (walletMode && lwUser()) {
+      const delta = Math.round(balance - syncedBalance);
+      if (delta) {
+        syncedBalance = balance;
+        pendingDelta += delta;
+        scheduleWalletSync();
+      }
       return;
     }
-    try { localStorage.setItem(STORAGE_KEY, String(balance)); } catch (_) { /* ignore */ }
+    saveGuestBalance();
   }
 
   /* ---------- Elements ---------- */
@@ -103,7 +166,7 @@
   };
 
   /* ---------- State ---------- */
-  let balance = loadBalance();
+  let balance = loadGuestBalance();
   let roundNo = 1280;
   let phase = 'ready';
   let phaseEndsAt = 0;
@@ -691,6 +754,15 @@
   });
 
   el.btnRefill.addEventListener('click', () => {
+    if (walletMode && lwUser()) {
+      if (window.LW && typeof window.LW.openDepositModal === 'function') {
+        clickSfx();
+        window.LW.openDepositModal();
+        return;
+      }
+      showToast('Coin demo được quản lý trong ví LuckyWin.');
+      return;
+    }
     balance = START_BALANCE;
     saveBalance();
     updateBalance();
@@ -728,23 +800,68 @@
     if (e.key === 'Escape' && !el.rulesModal.hidden) openRules(false);
   });
 
-  window.addEventListener('lw:user', () => {
-    const shared = sharedUser();
-    if (!shared) return;
-    const next = Math.max(0, Math.round(Number(shared.balance) || 0));
-    if (next !== balance) {
-      balance = next;
+  window.addEventListener('lw:auth', (e) => {
+    const user = e.detail && e.detail.user;
+    if (user) {
+      walletMode = true;
+      balance = Math.max(0, Math.round(Number(user.balance) || 0));
+      syncedBalance = balance;
+      pendingDelta = 0;
       updateBalance();
       renderBets();
+      updateHeaderIdentity();
+    } else {
+      if (walletMode) flushWalletSync(true);
+      walletMode = false;
+      balance = loadGuestBalance();
+      syncedBalance = balance;
+      pendingDelta = 0;
+      updateBalance();
+      renderBets();
+      updateHeaderIdentity();
     }
   });
 
+  function updateHeaderIdentity() {
+    const card = document.querySelector('.balance-info small');
+    if (!card) return;
+    card.textContent = walletMode && lwUser() ? 'Coin demo · ' + lwUser().username : 'Số dư demo';
+  }
+
+  window.addEventListener('pagehide', () => {
+    if (walletMode && pendingDelta) flushWalletSync(true);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && walletMode && pendingDelta) flushWalletSync(true);
+  });
+
   /* ---------- Boot ---------- */
-  buildCoins();
-  updateBalance();
-  syncSoundUI();
-  renderHistory();
-  initBg();
-  startBetPhase();
-  window.setInterval(updateClock, 100);
+  async function bootGame() {
+    if (window.LW && window.LW.ready && typeof window.LW.ready.then === 'function') {
+      try {
+        const user = await window.LW.ready;
+        if (user) window.LW.applyUser(user);
+      } catch (_) { /* guest */ }
+    }
+    const user = lwUser();
+    if (user) {
+      walletMode = true;
+      balance = Math.max(0, Math.round(Number(user.balance) || 0));
+      syncedBalance = balance;
+      pendingDelta = 0;
+    } else {
+      walletMode = false;
+      balance = loadGuestBalance();
+      syncedBalance = balance;
+    }
+    buildCoins();
+    updateBalance();
+    syncSoundUI();
+    updateHeaderIdentity();
+    renderHistory();
+    initBg();
+    startBetPhase();
+    window.setInterval(updateClock, 100);
+  }
+  bootGame();
 })();
