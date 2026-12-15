@@ -195,6 +195,23 @@
   const coinDirs = [-1, 1, 1, -1];
 
   /* ---------- Audio (WebAudio synth, no assets) ---------- */
+  let bgmTimer = 0;
+  let bgmStep = 0;
+  const BGM_NOTES = [261.63, 329.63, 392, 523.25, 440, 392, 329.63, 293.66, 261.63, 329.63, 392, 440, 523.25, 659.25, 587.33, 523.25];
+
+  function startBgmLoop() {
+    if (bgmTimer) return;
+    bgmStep = 0;
+    bgmTimer = window.setInterval(() => {
+      if (!soundOn || document.hidden || !actx || actx.state !== 'running') return;
+      const step = bgmStep++;
+      const f = BGM_NOTES[step % BGM_NOTES.length];
+      blip(f, 0.34, 'triangle', 0.055);
+      if (step % 4 === 0) blip(130.81, 0.32, 'sine', 0.08);
+      if (step % 4 === 2) blip(196, 0.24, 'sine', 0.06);
+      if (step % 2 === 1) blip(f * 2, 0.13, 'sine', 0.024);
+    }, 330);
+  }
   function audio() {
     if (!soundOn) return null;
     try {
@@ -204,9 +221,12 @@
         actx = new C();
       }
       if (actx.state === 'suspended') actx.resume();
+      startBgmLoop();
       return actx;
     } catch (_) { return null; }
   }
+  document.addEventListener('pointerdown', () => { audio(); }, { passive: true });
+  document.addEventListener('keydown', () => { audio(); });
   function blip(freq, dur, type, vol, delay) {
     const c = audio();
     if (!c) return;
@@ -240,13 +260,13 @@
     src.connect(f).connect(g).connect(c.destination);
     src.start();
   }
-  function clickSfx() { blip(520, 0.05, 'triangle', 0.035); }
+  function clickSfx() { blip(560, 0.07, 'triangle', 0.12); }
   function startRattle() {
     stopRattle();
     const tick = () => {
       if (!soundOn) return;
-      noiseBurst(0.06, 0.035, 1000 + Math.random() * 900);
-      blip(190 + Math.random() * 140, 0.05, 'triangle', 0.018);
+      noiseBurst(0.07, 0.11, 1000 + Math.random() * 900);
+      blip(190 + Math.random() * 140, 0.06, 'triangle', 0.055);
     };
     tick();
     rattleTimer = window.setInterval(tick, 92);
@@ -258,18 +278,18 @@
     }
   }
   function coinClinkSfx(delay) {
-    blip(1350 + Math.random() * 520, 0.09, 'triangle', 0.035, delay || 0);
-    noiseBurst(0.03, 0.018, 2800);
+    blip(1350 + Math.random() * 520, 0.1, 'triangle', 0.12, delay || 0);
+    noiseBurst(0.035, 0.07, 2800);
   }
   function winSfx() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, 0.36, 'triangle', 0.045, i * 0.075));
-    blip(1567.98, 0.45, 'sine', 0.03, 0.32);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => blip(f, 0.38, 'triangle', 0.12, i * 0.075));
+    blip(1567.98, 0.48, 'sine', 0.08, 0.32);
   }
   function loseSfx() {
-    blip(196, 0.22, 'sawtooth', 0.022);
-    blip(146.8, 0.3, 'sine', 0.035, 0.09);
+    blip(196, 0.24, 'sawtooth', 0.075);
+    blip(146.8, 0.32, 'sine', 0.09, 0.09);
   }
-  function bumpSfx() { blip(180, 0.09, 'square', 0.025); }
+  function bumpSfx() { blip(180, 0.1, 'square', 0.09); }
 
   function syncSoundUI() {
     if (!el.btnSound) return;
@@ -477,7 +497,7 @@
       if (el.timerRing) el.timerRing.classList.toggle('urgent', secs <= 5 && secs > 0);
       if (secs > 0 && secs <= 5 && secs !== lastTickSec) {
         lastTickSec = secs;
-        blip(720, 0.045, 'triangle', 0.025);
+        blip(720, 0.055, 'triangle', 0.08);
       }
     } else if (phase === 'shake') {
       if (el.timerText) el.timerText.textContent = String(Math.max(1, Math.ceil(rem / 1000)));
@@ -577,8 +597,8 @@
         window.setTimeout(() => coinClinkSfx(0), 640 + i * 140);
       });
     }
-    blip(196, 0.6, 'sine', 0.035);
-    blip(392, 0.35, 'triangle', 0.02, 0.04);
+    blip(196, 0.6, 'sine', 0.09);
+    blip(392, 0.35, 'triangle', 0.06, 0.04);
 
     clearTimeout(settleTimer);
     settleTimer = window.setTimeout(settleRound, 1000);
@@ -642,7 +662,7 @@
         loseSfx();
       }
     } else {
-      blip(620, 0.12, 'triangle', 0.025);
+      blip(620, 0.14, 'triangle', 0.085);
     }
     updateClock();
   }

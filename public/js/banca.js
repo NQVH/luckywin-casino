@@ -31,7 +31,7 @@
     'btn_exit.png', 'btn_play.png', 'btn_help.png', 'btn_quit.png', 'coin_0.png'
   ];
   const SOUNDS = {
-    bgm: ['MUSIC_BACK_04.mp3', 0.5, true],
+    bgm: ['MUSIC_BACK_04.mp3', 0.6, true],
     start: ['SMALL_BEGIN.mp3', 0.45],
     exit: ['CHANGE_SCENE.mp3', 0.4],
     coin: ['coin.mp3', 0.42],
@@ -179,14 +179,24 @@
   function startBgm() {
     if (!bgmAudio) return;
     bgmAudio.volume = state.soundOn ? SOUNDS.bgm[1] : 0;
-    const p = bgmAudio.play();
-    if (p && p.catch) p.catch(() => {});
+    if (!state.soundOn) return;
+    try {
+      const p = bgmAudio.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (_) { /* ignore */ }
   }
   function stopBgm() {
     if (bgmAudio) {
       try { bgmAudio.pause(); } catch (_) { /* ignore */ }
     }
   }
+  function resumeBgmOnGesture() {
+    if (!state.running || !state.soundOn || !bgmAudio) return;
+    if (bgmAudio.paused) startBgm();
+  }
+  document.addEventListener('pointerdown', resumeBgmOnGesture, { passive: true });
+  document.addEventListener('touchstart', resumeBgmOnGesture, { passive: true });
+  document.addEventListener('keydown', resumeBgmOnGesture);
   function syncSoundUI() {
     const btn = $('bcaSound');
     if (!btn) return;
@@ -430,7 +440,10 @@
     state.soundOn = !state.soundOn;
     try { localStorage.setItem('lw_banca_sound', state.soundOn ? '1' : '0'); } catch (_) { /* ignore */ }
     syncSoundUI();
-    if (state.soundOn) playSfx('click', 0.8);
+    if (state.soundOn) {
+      playSfx('click', 0.8);
+      if (state.running) startBgm();
+    }
   }
   function syncFullscreenUI() {
     const btn = $('bcaFullscreen');
@@ -1368,12 +1381,14 @@
       const room = ROOMS.find((r) => r.id === idx);
       if (room) {
         playSfx('click', 0.9);
+        if (state.soundOn && bgmAudio && bgmAudio.paused) startBgm();
         enterRoom(room);
       }
       return;
     }
     if (e.target.closest('#bcaQuickPlay')) {
       playSfx('click', 0.9);
+      if (state.soundOn && bgmAudio && bgmAudio.paused) startBgm();
       enterRoom(ROOMS[0]);
       return;
     }
